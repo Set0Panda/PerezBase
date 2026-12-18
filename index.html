@@ -6,7 +6,7 @@
 <title>PerezBase: José Miguel Pérez García's repertoire</title>
 <meta name="description" content="Guess José Miguel Pérez García's moves in his own games, explore his openings and play the Perez AI, which plays like him.">
 <meta name="theme-color" content="#16241a">
-<meta name="build" content="2026-12-18.40">
+<meta name="build" content="2026-12-18.41">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <link rel="manifest" href="manifest.webmanifest">
@@ -80,7 +80,7 @@ body.home header.top{display:none}
 .prog{height:6px;border-radius:4px;background:rgba(0,0,0,.25);overflow:hidden;margin-top:5px}
 .prog i{display:block;height:100%;background:var(--ok)}
 .tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.tiles.t3{grid-template-columns:repeat(2,minmax(0,1fr))}
+.tiles.t3{grid-template-columns:1fr}
 #hGoTxt{font-size:.78em;white-space:nowrap}
 .tile{display:flex;flex-direction:column;align-items:center;gap:3px;padding:14px 10px 12px;border-radius:16px;border:0;background:var(--card2);cursor:pointer;box-shadow:0 5px 0 rgba(0,0,0,.35);transition:transform .1s,box-shadow .1s,background .15s;text-align:center}
 .tile:hover{background:#2b5d43}
@@ -289,13 +289,13 @@ button.lnk{background:none;border:0;padding:0;color:var(--acc);font:inherit;font
       <div class="hstats" id="hStats"></div>
       <button class="playBtn" id="hGo"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l12.5-7.5z"/></svg><span id="hGoTxt">Guess his moves</span><small id="hGoBadge" hidden></small></button>
       <button class="row" id="hResume" hidden><span class="ri"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path class="fill" d="M10 8.5v7l6-3.5z"/></svg></span><span class="rt"><strong>Continue your game</strong><em id="hResumeTxt"></em></span><span class="chev">›</span></button>
-      <button class="row" id="hSwap"><span class="ri"><svg viewBox="0 0 24 24"><path d="M7 4L3 8l4 4M3 8h14M17 20l4-4-4-4M21 16H7"/></svg></span><span class="rt"><strong id="hSideTxt">Learning as White</strong><em id="hSideSub">Tap to learn the Black side instead</em><div class="prog"><i id="drillBar" style="width:0"></i></div></span><span class="chev">›</span></button>
+      <button class="row" id="hSwap" hidden><span class="ri"><svg viewBox="0 0 24 24"><path d="M7 4L3 8l4 4M3 8h14M17 20l4-4-4-4M21 16H7"/></svg></span><span class="rt"><strong id="hSideTxt">Learning as White</strong><em id="hSideSub">Tap to learn the Black side instead</em><div class="prog"><i id="drillBar" style="width:0"></i></div></span><span class="chev">›</span></button>
       <div class="tiles">
         <button class="tile" id="tGames"><span class="ti"><svg viewBox="0 0 24 24"><path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5z"/></svg></span><b>His games</b><em id="gamesStat"></em></button>
         <button class="tile" id="tPlay"><span class="ti"><svg viewBox="0 0 24 24"><path d="M14.5 17.5L3 6V3h3l11.5 11.5"/><path d="M13 19l6-6M16 16l4 4M19 21l2-2"/><path d="M9.5 6.5L13 3h3v3l-3.5 3.5"/><path d="M5 14l-2 2 3 3 2-2"/></svg></span><b>Play Perez AI</b><em id="playStat"></em></button>
       </div>
       <div class="tiles t3">
-        <button class="tile sm" id="tDrill"><span class="ti"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle class="fill" cx="12" cy="12" r="1.8"/></svg></span><b>Drill his moves</b><em id="drillStat"></em></button>
+        <button class="tile sm" id="tDrill" hidden><span class="ti"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle class="fill" cx="12" cy="12" r="1.8"/></svg></span><b>Drill his moves</b><em id="drillStat"></em></button>
         <button class="tile sm" id="tExplore"><span class="ti"><svg viewBox="0 0 24 24"><circle cx="12" cy="5" r="2.2"/><circle cx="6" cy="19" r="2.2"/><circle cx="12" cy="19" r="2.2"/><circle cx="18" cy="19" r="2.2"/><path d="M12 7.2V17M12 11c-6 0-6 2-6 5.8M12 11c6 0 6 2 6 5.8"/></svg></span><b>Explore</b><em id="exploreStat"></em></button>
         <button class="tile sm" id="tPlans" hidden><span class="ti"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg></span><b>Plans &amp; traps</b><em id="plansStat"></em></button>
         <button class="tile sm" id="tMine" hidden><span class="ti"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4.5 4.2-6.5 8-6.5s7 2 8 6.5"/></svg></span><b>My games</b><em id="mineStat"></em></button>
@@ -307,10 +307,10 @@ button.lnk{background:none;border:0;padding:0;color:var(--acc);font:inherit;font
   <!-- SETTINGS -->
   <section id="settings" hidden>
     <div class="panel" style="max-width:560px;margin:0 auto">
-            <div class="setrow"><div>Sound and vibration<small>Move sounds, and a buzz on a wrong drill move.</small></div><button class="sw" id="setSound" aria-label="Sound"></button></div>
+            <div class="setrow"><div>Sound<small>Move, capture and check sounds.</small></div><button class="sw" id="setSound" aria-label="Sound"></button></div>
       <div class="setrow"><div>Board coordinates<small>Files and ranks on the edge of the board.</small></div><button class="sw" id="setCoords" aria-label="Coordinates"></button></div>
       <div class="setrow"><div>Evaluation bar when playing<small>Shows Stockfish's view during your games.</small></div><button class="sw" id="setEval" aria-label="Evaluation"></button></div>
-      <div class="setrow"><div>Your side<small>The colour you learn, drill and play.</small></div><div class="seg" id="setSide" style="flex:none"><button data-side="w">White</button><button data-side="b">Black</button></div></div>
+      
       <div class="setrow"><div>Language · Idioma</div><div class="seg" id="setLang" style="flex:none"><button data-l="en">English</button><button data-l="es">Español</button></div></div>
       <div class="setrow" id="instRow"><div>Install the app<small id="instTxt"></small></div><button class="ghost" id="instBtn" hidden>Install</button></div>
       <div class="setrow"><div>What's new<small>Recent changes to the app.</small></div><button class="ghost" id="setNews">Show</button></div>
@@ -328,8 +328,8 @@ button.lnk{background:none;border:0;padding:0;color:var(--acc);font:inherit;font
         <div class="setrow" id="acDelRow" hidden><div>Delete account<small>Removes your account and its synced progress. Progress on this device stays.</small></div><button class="ghost" id="acDel" style="color:var(--bad)">Delete</button></div>
       </div>
       <div class="setrow"><div>Back up progress<small>Save your progress to a file, or load it on another device.</small></div><button class="ghost" id="setExport">Save</button><button class="ghost" id="setImport">Load</button><input type="file" id="setFile" accept=".json,application/json" hidden></div>
-      <div class="setrow" style="border:0"><div>Reset progress<small>Clears drills, records and settings on this device.</small></div><button class="ghost" id="setReset" style="color:var(--bad)">Reset</button></div>
-      <p class="note">Keyboard: ← → step through moves · Enter next line · H hint · Esc back. You can tap a piece then a square, or drag it.</p>
+      <div class="setrow" style="border:0"><div>Reset progress<small>Clears your guessing scores, game records and settings on this device.</small></div><button class="ghost" id="setReset" style="color:var(--bad)">Reset</button></div>
+      <p class="note">Keyboard: ← → step through moves · Esc back. You can tap a piece then a square, or drag it.</p>
     </div>
   </section>
 
@@ -337,7 +337,7 @@ button.lnk{background:none;border:0;padding:0;color:var(--acc);font:inherit;font
   <section id="explore" hidden>
     <div class="split">
       <div><div class="bwrap"><div class="evbar" id="xEvbar"><i></i></div><div class="boardbox"><div class="board" id="xBoard"></div><svg class="arrows" id="xArrows" viewBox="0 0 8 8"></svg></div></div>
-        <div class="navrow"><button class="ghost" id="xStart" title="Start">⏮</button><button class="ghost" id="xBack" title="Back (←)">‹</button><button class="ghost" id="xFwd" title="Main move (→)">›</button><span class="sp"></span><button class="ghost" id="xFlip" aria-label="Flip board"><span class="tl">Flip</span><span class="ts">⇅</span></button><button class="ghost" id="xBestT" aria-label="Show best move"><span class="tl">Show best move</span><span class="ts">Best</span></button><button class="ghost" id="xPlay" aria-label="Play from here"><span class="tl">Play from here</span><span class="ts">Play</span></button><button class="ghost" id="xDrill" aria-label="Drill from here"><span class="tl">Drill from here</span><span class="ts">Drill</span></button></div>
+        <div class="navrow"><button class="ghost" id="xStart" title="Start">⏮</button><button class="ghost" id="xBack" title="Back (←)">‹</button><button class="ghost" id="xFwd" title="Main move (→)">›</button><span class="sp"></span><button class="ghost" id="xFlip" aria-label="Flip board"><span class="tl">Flip</span><span class="ts">⇅</span></button><button class="ghost" id="xBestT" aria-label="Show best move"><span class="tl">Show best move</span><span class="ts">Best</span></button><button class="ghost" id="xPlay" aria-label="Play from here"><span class="tl">Play from here</span><span class="ts">Play</span></button><button class="ghost" id="xDrill" hidden aria-label="Drill from here"><span class="tl">Drill from here</span><span class="ts">Drill</span></button></div>
       </div>
       <div class="panel">
         <select id="xJump" style="float:right;max-width:46%" aria-label="Jump to a line"><option value="">Jump to a line…</option></select><h2 id="xName">Start</h2><div class="sub" id="xEco"></div>
@@ -436,7 +436,7 @@ button.lnk{background:none;border:0;padding:0;color:var(--acc);font:inherit;font
   <section id="plans" hidden>
     <div class="split">
       <div><div class="bwrap"><div class="evbar" id="pEvbar"><i></i></div><div class="boardbox"><div class="board" id="pBoard"></div><svg class="arrows" id="pArrows" viewBox="0 0 8 8"></svg></div></div>
-        <div class="navrow"><button class="ghost" id="pStart">⏮</button><button class="ghost" id="pBack">‹</button><button class="ghost" id="pFwd">›</button><button class="ghost" id="pEnd">⏭</button><span class="sp"></span><button class="ghost" id="pExplore" aria-label="Open in Explore"><span class="tl">Open in Explore</span><span class="ts">Explore</span></button><button class="ghost" id="pDrill" aria-label="Drill from here"><span class="tl">Drill from here</span><span class="ts">Drill</span></button><button class="ghost" id="pPlay" aria-label="Play from here"><span class="tl">Play from here</span><span class="ts">Play</span></button></div>
+        <div class="navrow"><button class="ghost" id="pStart">⏮</button><button class="ghost" id="pBack">‹</button><button class="ghost" id="pFwd">›</button><button class="ghost" id="pEnd">⏭</button><span class="sp"></span><button class="ghost" id="pExplore" aria-label="Open in Explore"><span class="tl">Open in Explore</span><span class="ts">Explore</span></button><button class="ghost" id="pDrill" hidden aria-label="Drill from here"><span class="tl">Drill from here</span><span class="ts">Drill</span></button><button class="ghost" id="pPlay" aria-label="Play from here"><span class="tl">Play from here</span><span class="ts">Play</span></button></div>
       </div>
       <div class="panel lesson">
         <div class="chips" id="pChips"></div>
@@ -456,9 +456,9 @@ d.textContent=(/^es/i.test(navigator.language||'')?'La app no pudo arrancar en e
 window.addEventListener('error',function(e){if(!window.QG_OK&&e.message)window.QG_ERR(e.message)});
 window.addEventListener('load',function(){setTimeout(function(){if(!window.QG_OK)window.QG_ERR('startup did not finish')},4000)});
 </script>
-<script src="config.js?b=2026-12-18.40"></script>
+<script src="config.js?b=2026-12-18.41"></script>
 <script src="js/chess.js"></script>
-<script src="js/es.js?b=2026-12-18.40"></script>
+<script src="js/es.js?b=2026-12-18.41"></script>
 <script>
 'use strict';
 const {Pos,START,sq,name,uci}=Chess;
@@ -1318,7 +1318,8 @@ function renderHome(){
   const save_=D;D={startKey:gambitKey()};const tg=drillTargets();D=save_;
   const now=Date.now(),learned=tg.filter(k=>card(k)&&card(k).b>=2).length,due=tg.filter(k=>card(k)&&card(k).due<=now).length,seen=tg.filter(k=>card(k)).length;
   const st=streakNow();
-  $('#hStats').innerHTML=[tr('★ {0}/{1} learned',learned,tg.length),S.today&&S.today.day===today()&&S.today.n?tr('✓ {0} today',S.today.n):'',st?tr(st>1?'🔥 {0} days':'🔥 {0} day',st):'',due?tr(due===1?'one|{0} due':'{0} due',due):''].filter(Boolean).join('<span class="sep">·</span>');
+  const gdone=GAMES.filter(g=>S.gs[g.id]).length;
+  $('#hStats').innerHTML=[tr('★ {0}/{1} games',gdone,GAMES.length),S.guessed[1]?tr('{0}% guessed',Math.round(100*S.guessed[0]/S.guessed[1])):'',S.today&&S.today.day===today()&&S.today.n?tr('✓ {0} today',S.today.n):'',st?tr(st>1?'🔥 {0} days':'🔥 {0} day',st):''].filter(Boolean).join('<span class="sep">·</span>');
   {const h=$('#hStats');h.classList.remove('tight');if(h.getBoundingClientRect().height>30)h.classList.add('tight')}
   $('#hGoTxt').textContent=tr('Guess his moves');$('#hGoBadge').hidden=true;
   const oc=S.side==='w'?'b':'w',odue=Object.entries(S.cards).filter(([k,c])=>T[k]&&T[k].fen.split(' ')[1]===oc&&c.due<=now).length;
@@ -1328,14 +1329,14 @@ function renderHome(){
   let nm='';if(S.xPath){let q=new Pos();try{for(const u of S.xPath){q=q.playUci(u);const t=T[q.key()];if(t&&t.name)nm=t.name}}catch(e){}}
   $('#exploreStat').textContent=nm?ON(nm).split(': ').pop().trim():tr('{0} positions',Object.keys(T).length.toLocaleString(LANG));
   const games=S.rec.w+S.rec.d+S.rec.l;$('#playStat').textContent=games?tr('{0}W {1}D {2}L',S.rec.w,S.rec.d,S.rec.l)+' · '+lvT(S.level).replace(/ \(.*/,''):lvT(S.level).replace(/ \(.*/,'');
-  {const done=GAMES.filter(g=>S.gs[g.id]).length;$('#gamesStat').textContent=done?tr('{0}/{1} games · {2}% guessed',done,GAMES.length,Math.round(100*S.guessed[0]/Math.max(1,S.guessed[1]))):tr('{0} games',GAMES.length)}
+  $('#gamesStat').textContent=tr('{0} games',GAMES.length);
   $('#mineStat').textContent=S.mine.games.length?tr('{0} games',S.mine.games.length):tr('Connect');const read=Object.keys(S.read).length;$('#plansStat').textContent=tr('{0}/{1} read',read,LESSONS.length);
   const g=S.game;$('#hResume').hidden=!(g&&g.path.length>g.startPly);
   if(g)$('#hResumeTxt').textContent=tr('{0} vs Perez AI · {1}',tr(g.me==='w'?'White':'Black'),lvT(g.level).replace(/ \(.*/,''))+' · …'+sL(lineText(g.path).split(' ').slice(-3).join(' '));
   $('#hSound').innerHTML=S.sound?ICON_SOUND:ICON_MUTE;
   $('#offTxt').textContent=!navigator.onLine?tr('Offline · everything still works'):(navigator.serviceWorker&&navigator.serviceWorker.controller)?tr('Ready to play offline'):'';
   homeFit();
-  try{if(navigator.setAppBadge){if(due)navigator.setAppBadge(due);else navigator.clearAppBadge()}}catch(e){}
+  try{if(navigator.clearAppBadge)navigator.clearAppBadge()}catch(e){}
 }
 window.addEventListener('online',renderHome);window.addEventListener('offline',renderHome);
 const ICON_SOUND=$('#hSound').innerHTML,ICON_MUTE=`<svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M17 9l5 6M22 9l-5 6"/></svg>`;
@@ -1423,7 +1424,7 @@ async function load(){
     $('#gCol').innerHTML=`<option value="">${tr('Both colours')}</option><option value="w">${tr('He plays White')}</option><option value="b">${tr('He plays Black')}</option>`;
 $('#gLine').innerHTML='<option value="">'+tr('All lines')+'</option>'+gLines().map(([l,c])=>`<option value="${esc(l)}">${esc(l==='Other'?tr('Other'):ON(l))} (${c})</option>`).join('');
     setSide(S.side);renderSettings();renderHome();
-    const go=new URLSearchParams(location.search).get('go'),GO={guess:'#hGo',drill:'#tDrill',play:'#tPlay',explore:'#tExplore',games:'#tGames'};
+    const go=new URLSearchParams(location.search).get('go'),GO={guess:'#hGo',play:'#tPlay',explore:'#tExplore',games:'#tGames'};
     if(GO[go]){history.replaceState(history.state,'',location.pathname);$(GO[go]).click()}
   }catch(e){alert(tr('Could not load the opening data. Open the app through a web server (or the live site), not as a file.'));console.error(e)}
 }

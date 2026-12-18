@@ -279,6 +279,10 @@ const ES={
 "He plays Black":"Él juega con negras",
 "Random game":"Partida al azar",
 "The Perez AI plays his own moves while the game follows one of his games; after that it chooses among Stockfish's best moves the way he tends to, using a style profile learned from his games.":"La IA de Pérez juega sus propias jugadas mientras la partida sigue alguna de las suyas; después elige entre las mejores jugadas de Stockfish como suele hacerlo él, con un perfil de estilo aprendido de sus partidas.",
+"★ {0}/{1} games":"★ {0}/{1} partidas",
+"Move, capture and check sounds.":"Sonidos de jugada, captura y jaque.",
+"Clears your guessing scores, game records and settings on this device.":"Borra tus puntuaciones, resultados y ajustes en este dispositivo.",
+"Keyboard: ← → step through moves · Esc back.":"Teclado: ← → recorre las jugadas · Esc atrás.",
 // lessons
 "Why 2.c4?":"¿Por qué 2.c4?",
 "White offers the c-pawn to pull Black's d-pawn away from the centre. If Black takes, White's e- and d-pawns can take over the middle of the board.":"Las Blancas ofrecen el peón c para alejar del centro el peón d de las Negras. Si las Negras capturan, los peones e y d de las Blancas pueden adueñarse del centro del tablero.",

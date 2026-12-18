@@ -16,7 +16,6 @@ Live: https://set0panda.github.io/PerezBase/
   using a style profile learned from his games (`data/style.json`: he captures and gives check more than the
   position offers, castles kingside in most games, prefers knight and pawn moves, keeps his queen back).
   Three settings: Relaxed, His level, On his best day.
-- **Drill his moves:** play his moves as White or Black from memory; positions you miss come back sooner.
 - **Explore:** every position from his games, with how often he played each move and how it scored.
 
 Works offline once opened, installs on phones and computers, in English and Spanish.
