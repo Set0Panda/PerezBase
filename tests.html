@@ -18,6 +18,7 @@ let p=new Pos();for(const u of['d2d4','d7d5','c2c4'])p=p.playUci(u);check("SAN o
     const turn=Object.values(T).filter(v=>v.fen.split(' ')[1]===side&&v.moves.length).length;check(`his ${side==='w'?'White':'Black'} repertoire has positions to drill`,turn>50,turn);}
   let gb=0;for(const g of G){let q=new Pos();try{for(const u of g.m.split(' '))q=q.playUci(u)}catch(e){gb++}}
   check(`every one of his games replays legally (${G.length} games)`,gb===0,gb+' bad');
+  const ST=await fetch('data/style.json').then(r=>r.json());check('his style profile is learned from his games',ST.positions>1000&&Object.keys(ST.weights).length>=10,ST.positions+' positions');
   check('he is White in his White games and Black in his Black games',G.every(g=>(g.me==='w'?g.w:g.b).startsWith('Perez Garcia')),'');
   document.getElementById('out').innerHTML=out.map(l=>`<span class="${l.startsWith('PASS')?'p':'f'}">${l}</span>`).join('\n')+'\n\n'+(out.every(l=>l.startsWith('PASS'))?'All checks passed':'Some checks FAILED');
 })();
