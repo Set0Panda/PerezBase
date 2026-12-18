@@ -283,6 +283,10 @@ const ES={
 "Move, capture and check sounds.":"Sonidos de jugada, captura y jaque.",
 "Clears your guessing scores, game records and settings on this device.":"Borra tus puntuaciones, resultados y ajustes en este dispositivo.",
 "Keyboard: ← → step through moves · Esc back.":"Teclado: ← → recorre las jugadas · Esc atrás.",
+"He played {0} here in other games, but not in this one.":"Él jugó {0} aquí en otras partidas, pero no en esta.",
+"Not his move.":"No es su jugada.",
+"He played {0}: follow the green arrow and play it.":"Él jugó {0}: sigue la flecha verde y juégala.",
+"that's his move.":"esa es su jugada.",
 // lessons
 "Why 2.c4?":"¿Por qué 2.c4?",
 "White offers the c-pawn to pull Black's d-pawn away from the centre. If Black takes, White's e- and d-pawns can take over the middle of the board.":"Las Blancas ofrecen el peón c para alejar del centro el peón d de las Negras. Si las Negras capturan, los peones e y d de las Blancas pueden adueñarse del centro del tablero.",
