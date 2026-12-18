@@ -6,7 +6,7 @@
 <title>PerezBase: José Miguel Pérez García's repertoire</title>
 <meta name="description" content="Guess José Miguel Pérez García's moves in his own games, explore his openings and play the Perez AI, which plays like him.">
 <meta name="theme-color" content="#16241a">
-<meta name="build" content="2026-12-18.42">
+<meta name="build" content="2026-12-18.43">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <link rel="manifest" href="manifest.webmanifest">
@@ -456,9 +456,9 @@ d.textContent=(/^es/i.test(navigator.language||'')?'La app no pudo arrancar en e
 window.addEventListener('error',function(e){if(!window.QG_OK&&e.message)window.QG_ERR(e.message)});
 window.addEventListener('load',function(){setTimeout(function(){if(!window.QG_OK)window.QG_ERR('startup did not finish')},4000)});
 </script>
-<script src="config.js?b=2026-12-18.42"></script>
+<script src="config.js?b=2026-12-18.43"></script>
 <script src="js/chess.js"></script>
-<script src="js/es.js?b=2026-12-18.42"></script>
+<script src="js/es.js?b=2026-12-18.43"></script>
 <script>
 'use strict';
 const {Pos,START,sq,name,uci}=Chess;
@@ -813,7 +813,7 @@ function openGame(g,ply){
 }
 function vEv(i){const e=V.g.ev&&i>0?V.g.ev[i-1]:null;return e==null?null:typeof e==='string'?{mate:+e.slice(1)}:{cp:e}}
 function vAt(i){
-  if(i!==V.i)V.miss=false;
+  if(i!==V.i){V.miss=false;V.tries=0;V.hint=0}
   if(i===V.i+1&&V.i<V.moves.length)sndFor(V.pos[V.i],V.moves[V.i]);
   V.i=Math.max(0,Math.min(V.moves.length,i));
   const ev=vEv(V.i)||(V.i===0?null:null);
@@ -842,18 +842,26 @@ function vGuess(u){
   const n=hisNode(V.i),inOther=n&&n.moves.find(m=>m.u===u&&m.n>0),ok=u===want,first=!V.miss;
   const stats=n&&n.n>=2?' <span class="sub">'+tr('In his {0} games from here: {1}.',n.n,hisChoices(n))+'</span>':'';
   const e=$('#vFb');e.hidden=false;
-  if(!ok){ // stay on this move: show his move and let you play it
+  if(!ok){ // wrong: the piece goes back and you try again; after 3 tries a hint is offered
     if(first){V.miss=true;V.score[1]++;S.guessed[1]++;save()}
-    snd('bad');e.className='fb '+(inOther?'info':'bad');
-    e.innerHTML=(inOther?'<b>≈</b> '+tr('He played {0} here in other games, but not in this one.',`<b>${esc(san)}</b>`):'<b>✗ '+tr('Not his move.')+'</b>')+' '+tr('He played {0}: follow the green arrow and play it.',`<b>${esc(hisSan)}</b>`)+stats+` <span class="sub">${tr('Score {0}/{1}',V.score[0],V.score[1])}</span>`;
-    vb.set(p,{lm:V.i?V.moves[V.i-1]:null,arrows:[[u,'r'],[want,'g']]});vb.enable(true);return}
+    V.tries=(V.tries||0)+1;snd('bad');e.className='fb bad';
+    e.innerHTML=(inOther?'<b>≈</b> '+tr('He played {0} here in other games, but not in this one.',`<b>${esc(san)}</b>`)+' '+tr('Try again.'):'<b>✗ '+tr('Not his move. Try again.')+'</b>')
+      +(V.tries>=3?` <button class="lnk" id="vHint">${tr(V.hint?'Show his move':'Hint')}</button>`:'')+` <span class="sub">${tr('Score {0}/{1}',V.score[0],V.score[1])}</span>`;
+    vb.set(p,{lm:V.hint?want.slice(0,2)+want.slice(0,2):(V.i?V.moves[V.i-1]:null)});vb.enable(true);
+    if($('#vHint'))$('#vHint').onclick=vHint;return}
   if(first){V.score[0]++;V.score[1]++;S.guessed[0]++;S.guessed[1]++;save()}
-  V.miss=false;e.className='fb ok';
+  V.miss=false;V.tries=0;V.hint=0;e.className='fb ok';
   let h=first?`<b>✓ ${esc(san)}</b> — `+tr('he played it.'):`<b>${esc(san)}</b> — `+tr("that's his move.");
   if(stats)h+=stats;else if(!V.leftRep&&V.i>0){V.leftRep=true;h+=' <span class="sub">'+tr('From here this game is new: no other game of his reached this position.')+'</span>'}
   h+=` <span class="sub">${tr('Score {0}/{1}',V.score[0],V.score[1])}</span>`;
   e.innerHTML=h;vAt(V.i+1);vAutoOpp();vMaybeDone();
 }
+function vHint(){ // first: which piece; then: the whole move
+  const want=V.moves[V.i],p=V.pos[V.i],e=$('#vFb');V.hint=(V.hint||0)+1;
+  const pc=p.b[(want.charCodeAt(0)-97)+8*(+want[1]-1)],names={P:'pawn',N:'knight',B:'bishop',R:'rook',Q:'queen',K:'king'};
+  if(V.hint===1){vb.set(p,{lm:want.slice(0,2)+want.slice(0,2)});e.className='fb info';e.innerHTML='<b>'+tr('Hint:')+'</b> '+tr('he moved his {0} on {1}.',tr(names[pc.toUpperCase()]),want.slice(0,2))+` <button class="lnk" id="vHint">${tr('Show his move')}</button>`;$('#vHint').onclick=vHint}
+  else{vb.set(p,{lm:want.slice(0,2)+want.slice(0,2),arrows:[[want,'g']]});e.className='fb info';e.innerHTML='<b>'+tr('He played {0}.',esc(sL(V.sans[V.i])))+'</b> '+tr('Play it on the board to go on.')}
+  vb.enable(true)}
 function vAutoOpp(){ // in guess mode his opponent's moves play themselves
   if(!V.guess)return;const turn=V.pos[V.i].turn,gen=V.gen;if(V.i<V.moves.length&&turn!==V.g.me)setTimeout(()=>{if(gen!==V.gen||!V.guess)return;vAt(V.i+1);vAutoOpp();vMaybeDone()},500);
 }
@@ -864,7 +872,7 @@ function vMaybeDone(){ // end of the game in guess mode: score it and offer the 
   e.innerHTML=`<b>${tr('Game over: {0}',esc(V.g.r||''))}</b> — `+tr('you guessed {0} of his {1} moves ({2}%).',V.score[0],V.score[1],pct)+` <button class="lnk" id="vNext">${tr('Next game')} ›</button>`;
   $('#vNext').onclick=()=>openGame(nextGame(),0);
 }
-function vGuessSet(on){V.guess=on;V.score=[0,0];V.leftRep=false;V.doneShown=false;V.miss=false;const b=$('#vGuess'),l=on?['Show the moves','Show']:['Guess the moves','Guess'];
+function vGuessSet(on){V.guess=on;V.score=[0,0];V.leftRep=false;V.doneShown=false;V.miss=false;V.tries=0;V.hint=0;const b=$('#vGuess'),l=on?['Show the moves','Show']:['Guess the moves','Guess'];
   b.querySelector('.tl').textContent=tr(l[0]);b.querySelector('.ts').textContent=tr(l[1]);b.setAttribute('aria-label',tr(l[0]));b.setAttribute('aria-pressed',String(on));
   const e=$('#vFb');e.hidden=!on;e.className='fb info';e.textContent=on?tr('Guess his moves as {0}; his opponent plays by itself.',tr(V.g.me==='b'?'Black':'White')):'';vAt(V.i);if(on)vAutoOpp()}
 $('#vGuess').onclick=()=>vGuessSet(!V.guess);
@@ -1297,7 +1305,7 @@ async function sbInit(){
 sbInit();
 
 // ---------- what's new ----------
-const NEWS=[{"id": "pb-2026-12-18c", "date": "2026-12-18", "en": ["<b>Wrong guess?</b> The game now waits: your move shows in red, his in green, and you play his move before the game goes on. Only your first try counts."], "es": ["<b>¿Fallaste?</b> La partida ahora espera: tu jugada aparece en rojo, la suya en verde, y juegas su jugada antes de seguir. Solo cuenta el primer intento."]}, {"id": "pb-2026-12-18b", "date": "2026-12-18", "en": ["<b>Guess his moves:</b> play through his games guessing his moves, with what he plays in each opening position and a score at the end.", "<b>Play the Perez AI:</b> it plays his own opening moves, then chooses moves in his style, learned from his games."], "es": ["<b>Adivina sus jugadas:</b> recorre sus partidas adivinando sus jugadas, con lo que juega en cada posición de apertura y una puntuación al final.", "<b>Juega contra la IA de Pérez:</b> juega sus propias jugadas de apertura y después elige jugadas con su estilo, aprendido de sus partidas."]}, {"id": "pb-2026-12-18a", "date": "2026-12-18", "en": ["Welcome to <b>PerezBase</b>: José Miguel Pérez García's repertoire, built from 100 of his games."], "es": ["Bienvenido a <b>PerezBase</b>: el repertorio de José Miguel Pérez García, construido a partir de 100 de sus partidas."]}];
+const NEWS=[{"id": "pb-2026-12-18d", "date": "2026-12-18", "en": ["<b>Wrong guess?</b> The piece goes back and you try again. After three tries you get a hint: first which piece he moved, then his move. Only your first try counts."], "es": ["<b>¿Fallaste?</b> La pieza vuelve a su sitio y lo intentas de nuevo. Tras tres intentos tienes una pista: primero qué pieza movió y después su jugada. Solo cuenta el primer intento."]}, {"id": "pb-2026-12-18b", "date": "2026-12-18", "en": ["<b>Guess his moves:</b> play through his games guessing his moves, with what he plays in each opening position and a score at the end.", "<b>Play the Perez AI:</b> it plays his own opening moves, then chooses moves in his style, learned from his games."], "es": ["<b>Adivina sus jugadas:</b> recorre sus partidas adivinando sus jugadas, con lo que juega en cada posición de apertura y una puntuación al final.", "<b>Juega contra la IA de Pérez:</b> juega sus propias jugadas de apertura y después elige jugadas con su estilo, aprendido de sus partidas."]}, {"id": "pb-2026-12-18a", "date": "2026-12-18", "en": ["Welcome to <b>PerezBase</b>: José Miguel Pérez García's repertoire, built from 100 of his games."], "es": ["Bienvenido a <b>PerezBase</b>: el repertorio de José Miguel Pérez García, construido a partir de 100 de sus partidas."]}];
 function newsShow(){const L=LANG==='es'?'es':'en';
   $('#newsBody').innerHTML=NEWS.map(n=>'<h3>'+new Date(n.date+'T12:00').toLocaleDateString(LANG,{day:'numeric',month:'long',year:'numeric'})+'</h3><ul>'+n[L].map(x=>'<li>'+x+'</li>').join('')+'</ul>').join('');
   $('#newsBack').hidden=false;$('#newsOk').focus();S.newsSeen=NEWS[0].id;saveLocal()}
