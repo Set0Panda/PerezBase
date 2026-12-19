@@ -6,7 +6,7 @@
 <title>PerezBase: José Miguel Pérez García's repertoire</title>
 <meta name="description" content="Guess José Miguel Pérez García's moves in his own games, explore his openings and play the Perez AI, which plays like him.">
 <meta name="theme-color" content="#0f1729">
-<meta name="build" content="2026-12-19.7">
+<meta name="build" content="2026-12-19.8">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <link rel="manifest" href="manifest.webmanifest">
@@ -55,7 +55,7 @@ body.home header.top{display:none}
 .ib{width:44px;height:44px;border-radius:50%;border:0;background:rgba(243,236,217,.09);display:grid;place-items:center;cursor:pointer;padding:0}
 .ib:hover{background:rgba(243,236,217,.16)}
 .ib svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.logo{align-self:center;width:118px;height:118px;border-radius:28px;padding:4px;background:#14203a;border:3px solid #c9a23a;box-shadow:0 12px 30px rgba(0,0,0,.45),inset 0 0 0 2px rgba(0,0,0,.35)}
+.logo{align-self:center;width:140px;height:140px;border-radius:28px;padding:4px;background:#14203a;border:3px solid #c9a23a;box-shadow:0 12px 30px rgba(0,0,0,.45),inset 0 0 0 2px rgba(0,0,0,.35)}
 .logo svg{display:block;width:100%;height:100%}
 .ttl{margin:8px 0 0;display:grid;font:700 clamp(38px,11vw,52px)/.95 var(--serif);letter-spacing:.005em}.ttl b{font-style:italic}
 .ttl span{color:var(--ink)}.ttl b{color:var(--acc)}
@@ -118,6 +118,30 @@ body.nocoords .co{display:none}
 .ghostpc{position:fixed;left:0;top:0;pointer-events:none;z-index:60;filter:drop-shadow(0 6px 6px rgba(0,0,0,.4))}
 .sq.lift .pc{opacity:.25}
 .panel h2{margin:0 0 2px;font-size:18px}
+.pzrow{display:flex;gap:14px;align-items:center;margin:10px 0 12px}
+.pz{width:112px;height:112px;flex:none;filter:drop-shadow(0 6px 14px rgba(0,0,0,.45))}
+.pzc{flex:1;min-width:0}.pzn{font-family:var(--serif);font-weight:700;font-size:15px;color:var(--acc);margin:0 0 5px 4px}
+.pzb{position:relative;background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:8px 11px;font-size:15px;line-height:1.4;min-height:22px}
+.pzb::before{content:"";position:absolute;left:-7px;top:50%;width:12px;height:12px;margin-top:-6px;background:var(--card2);border-left:1px solid var(--line);border-bottom:1px solid var(--line);transform:rotate(45deg)}
+.pzb.pop{animation:pzPop .28s ease-out}
+.pz .mo{display:none}.pz .mo-smile{display:inline}
+.pz.m-happy .mo-smile,.pz.m-wow .mo-smile,.pz.m-worry .mo-smile,.pz.m-think .mo-smile{display:none}
+.pz.m-happy .mo-grin,.pz.m-wow .mo-o,.pz.m-worry .mo-flat,.pz.m-think .mo-hmm{display:inline}
+.pz-head,.pz-eyes,.pz-pup,.pz-bl,.pz-br,.pz-brows{transform-box:fill-box;transform-origin:center;transition:transform .25s}
+.pz-head{animation:pzBob 4.5s ease-in-out infinite}
+.pz-eyes{animation:pzBlink 5.2s infinite}
+.pz.m-wow .pz-brows{transform:translateY(-3px)}
+.pz.m-worry .pz-bl{transform:rotate(9deg) translateY(-1px)}.pz.m-worry .pz-br{transform:rotate(-9deg) translateY(-1px)}.pz.m-worry .pz-pup{transform:translateY(1px)}
+.pz.m-think .pz-br{transform:translateY(-2px)}.pz.m-think .pz-pup{animation:pzLook 2.4s ease-in-out infinite}
+.pz.m-happy .pz-head{animation:pzNod .45s ease-in-out 2}
+@keyframes pzBob{0%,100%{transform:none}50%{transform:translateY(.8px)}}
+@keyframes pzBlink{0%,94%,100%{transform:none}97%{transform:scaleY(.1)}}
+@keyframes pzLook{0%,100%{transform:none}30%{transform:translate(-1.6px,-1px)}65%{transform:translate(1.6px,-1px)}}
+@keyframes pzNod{0%,100%{transform:none}50%{transform:translateY(2px)}}
+@keyframes pzPop{from{transform:scale(.94);opacity:.4}to{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){.pz *,.pzb.pop{animation:none!important;transition:none!important}}
+@media (max-width:820px){#gTitle{display:none}.pz{width:84px;height:84px}.pzrow{gap:11px;margin:4px 0 6px}.pzn{font-size:14px;margin-bottom:3px}.pzb{font-size:14px;padding:7px 10px}}
+
 .panel .sub{color:var(--mute);font-size:13px}
 .bwrap{position:relative;display:flex;gap:6px}
 .evbar{width:12px;border-radius:6px;overflow:hidden;background:var(--bbar);display:flex;flex-direction:column;justify-content:flex-end;flex:none}
@@ -228,7 +252,7 @@ details.note[open] summary{margin-bottom:4px}
 @media(max-height:880px){
  .hm{padding-top:62px;padding-bottom:16px;gap:10px}
  .brand{display:flex;align-items:center;justify-content:center;gap:14px}
- .brand .logo{width:70px;height:70px;border-radius:19px;border-width:2px;padding:3px}
+ .brand .logo{width:92px;height:92px;border-radius:22px;border-width:2px;padding:3px}
  .brand .ttl{margin:0;text-align:left;font-size:31px}
  .stripe{display:none}
  .tag{margin:0;font-size:14px}
@@ -250,7 +274,7 @@ details.note[open] summary{margin-bottom:4px}
 /* home: squeeze step by step until it fits the window (set by homeFit) */
 body.home.fit1 .hm{gap:5px!important;padding-top:48px!important;padding-bottom:6px!important}
 body.home.fit1 .foot{display:none}
-body.home.fit2 .brand .logo{width:52px!important;height:52px!important;border-radius:14px!important}
+body.home.fit2 .brand .logo{width:72px!important;height:72px!important;border-radius:18px!important}
 body.home.fit2 .brand .ttl{font-size:25px!important}
 body.home.fit2 .playBtn{min-height:50px!important;font-size:26px!important}
 body.home.fit2 .row{padding:5px 12px!important}
@@ -281,7 +305,7 @@ button.lnk{background:none;border:0;padding:0;color:var(--acc);font:inherit;font
   <section id="home">
     <div class="topbar"><div class="grp"><button class="ib" id="hSound" aria-label="Sound"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 8.5a5 5 0 0 1 0 7"/><path d="M18.5 6a8.5 8.5 0 0 1 0 12"/></svg></button><button class="ib" id="hSet" aria-label="Settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></div><div class="grp"><button class="ib lng" id="hSync" hidden><svg viewBox="0 0 24 24"><path d="M7 18h10a4 4 0 0 0 .6-7.95A6 6 0 0 0 6.2 9.1 4.5 4.5 0 0 0 7 18z"/></svg><span id="hSyncTxt">Sign in</span></button><button class="ib" id="hInstall" aria-label="Install app" hidden><svg viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5"/><path d="M5 20h14"/></svg></button><button class="ib lng" id="hLang"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9s-1.3 6.4-3.8 9c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg><span id="hLangTxt"></span></button></div></div>
     <div class="hm">
-      <div class="brand"><div class="logo" aria-hidden="true"><svg viewBox="0 0 100 100"><defs><clipPath id="pbc"><rect width="100" height="100" rx="22"/></clipPath></defs><g clip-path="url(#pbc)"><rect x="0" y="0" width="25" height="25" fill="#22355a"/><rect x="0" y="25" width="25" height="25" fill="#2d4472"/><rect x="0" y="50" width="25" height="25" fill="#22355a"/><rect x="0" y="75" width="25" height="25" fill="#2d4472"/><rect x="25" y="0" width="25" height="25" fill="#2d4472"/><rect x="25" y="25" width="25" height="25" fill="#22355a"/><rect x="25" y="50" width="25" height="25" fill="#2d4472"/><rect x="25" y="75" width="25" height="25" fill="#22355a"/><rect x="50" y="0" width="25" height="25" fill="#22355a"/><rect x="50" y="25" width="25" height="25" fill="#2d4472"/><rect x="50" y="50" width="25" height="25" fill="#22355a"/><rect x="50" y="75" width="25" height="25" fill="#2d4472"/><rect x="75" y="0" width="25" height="25" fill="#2d4472"/><rect x="75" y="25" width="25" height="25" fill="#22355a"/><rect x="75" y="50" width="25" height="25" fill="#2d4472"/><rect x="75" y="75" width="25" height="25" fill="#22355a"/></g><circle cx="50" cy="50" r="31" fill="#f0b43c" stroke="#14203a" stroke-width="3"/><text x="50" y="61" text-anchor="middle" font-family="Arial Black,Archivo,Helvetica,sans-serif" font-weight="900" font-size="29" fill="#14203a">JM</text></svg></div>
+      <div class="brand"><div class="logo" aria-hidden="true"><svg viewBox="0 0 100 100"><rect width="100" height="100" rx="22" fill="#14203a"/><g transform="translate(4 4) scale(.92)"><defs><clipPath id="pzl"><circle cx="50" cy="50" r="47"/></clipPath></defs><circle cx="50" cy="50" r="47" fill="#1e2c49"/><g clip-path="url(#pzl)"><path d="M6 106C8 84 25 75 50 73C75 75 92 84 94 106Z" fill="#c62f2b"/><path d="M41 60V76Q50 83 59 76V60Z" fill="#d39a74"/><path d="M37 73L50 87L63 73L59 70L50 80L41 70Z" fill="#a5221f"/><path d="M50 87V100" stroke="#a5221f" stroke-width="1.5"/><g class="pz-head"><ellipse cx="25.5" cy="47" rx="5" ry="8" fill="#e2a982"/><ellipse cx="74.5" cy="47" rx="5" ry="8" fill="#e2a982"/><path d="M25 42C25 20 37 11 50 11C63 11 75 20 75 42V52C75 66 63 74 50 74C37 74 25 66 25 52Z" fill="#eab48e"/><path d="M25.5 44Q24 33 28 28L29 45Z" fill="#4a3c35" opacity=".55"/><path d="M74.5 44Q76 33 72 28L71 45Z" fill="#4a3c35" opacity=".55"/><ellipse cx="41" cy="20" rx="10" ry="3.6" fill="#fff" opacity=".28" transform="rotate(-14 41 20)"/><path d="M27 50C28 66 38 74 50 74C62 74 72 66 73 50C70 57 66 59 62 59Q50 55 38 59C34 59 30 57 27 50Z" fill="#4a3c35" opacity=".22"/><g class="pz-brows" fill="none" stroke="#3b302b" stroke-width="2.6" stroke-linecap="round"><path class="pz-bl" d="M33 34.5Q39 31.5 45 33.5"/><path class="pz-br" d="M55 33.5Q61 31.5 67 34.5"/></g><g class="pz-eyes"><ellipse cx="39" cy="43.5" rx="4.3" ry="3.7" fill="#fff"/><ellipse cx="61" cy="43.5" rx="4.3" ry="3.7" fill="#fff"/><g class="pz-pup" fill="#3a2a20"><circle cx="39" cy="44" r="2.1"/><circle cx="61" cy="44" r="2.1"/></g></g><g fill="none" stroke="#141414" stroke-width="2.6"><rect x="30" y="37" width="18" height="13" rx="2.5"/><rect x="52" y="37" width="18" height="13" rx="2.5"/><path d="M48 42Q50 40.5 52 42M30 41L25.5 40M70 41L74.5 40"/></g><path d="M32.5 39.5H36M54.5 39.5H58" stroke="#fff" stroke-width="1.2" opacity=".45"/><path d="M50 46Q47 53 48 55Q50 56.5 53 55" fill="none" stroke="#b97f5c" stroke-width="1.6" stroke-linecap="round"/><g fill="none" stroke="#7a3b2e" stroke-width="2.4" stroke-linecap="round"><path class="mo mo-smile" d="M41 61Q50 67 59 61"/></g></g></g><circle cx="50" cy="50" r="47" fill="none" stroke="#d9b46a" stroke-width="2.5"/></g></svg></div>
       <h1 class="ttl"><span>Perez</span><b>Base</b></h1></div>
       <div class="stripe"></div>
       <p class="tag">Learn José Miguel Pérez García's repertoire.</p>
@@ -308,6 +332,7 @@ button.lnk{background:none;border:0;padding:0;color:var(--acc);font:inherit;font
   <section id="settings" hidden>
     <div class="panel" style="max-width:560px;margin:0 auto">
             <div class="setrow"><div>Sound<small>Move, capture and check sounds.</small></div><button class="sw" id="setSound" aria-label="Sound"></button></div>
+            <div class="setrow"><div>Perez's face<small>His animated face and comments in Play.</small></div><button class="sw" id="setCoach" aria-label="Perez's face"></button></div>
       <div class="setrow"><div>Board coordinates<small>Files and ranks on the edge of the board.</small></div><button class="sw" id="setCoords" aria-label="Coordinates"></button></div>
       <div class="setrow"><div>Evaluation bar when playing<small>Shows Stockfish's view during your games.</small></div><button class="sw" id="setEval" aria-label="Evaluation"></button></div>
       
@@ -418,6 +443,7 @@ button.lnk{background:none;border:0;padding:0;color:var(--acc);font:inherit;font
       </div>
       <div class="panel">
         <h2 id="gTitle">Play Perez AI</h2><div class="sub" id="gSub"></div>
+        <div class="pzrow" id="pzRow"><svg class="pz" id="pzFace" viewBox="0 0 100 100" aria-hidden="true"><defs><clipPath id="pzc"><circle cx="50" cy="50" r="47"/></clipPath></defs><circle cx="50" cy="50" r="47" fill="#1e2c49"/><g clip-path="url(#pzc)"><path d="M6 106C8 84 25 75 50 73C75 75 92 84 94 106Z" fill="#c62f2b"/><path d="M41 60V76Q50 83 59 76V60Z" fill="#d39a74"/><path d="M37 73L50 87L63 73L59 70L50 80L41 70Z" fill="#a5221f"/><path d="M50 87V100" stroke="#a5221f" stroke-width="1.5"/><g class="pz-head"><ellipse cx="25.5" cy="47" rx="5" ry="8" fill="#e2a982"/><ellipse cx="74.5" cy="47" rx="5" ry="8" fill="#e2a982"/><path d="M25 42C25 20 37 11 50 11C63 11 75 20 75 42V52C75 66 63 74 50 74C37 74 25 66 25 52Z" fill="#eab48e"/><path d="M25.5 44Q24 33 28 28L29 45Z" fill="#4a3c35" opacity=".55"/><path d="M74.5 44Q76 33 72 28L71 45Z" fill="#4a3c35" opacity=".55"/><ellipse cx="41" cy="20" rx="10" ry="3.6" fill="#fff" opacity=".28" transform="rotate(-14 41 20)"/><path d="M27 50C28 66 38 74 50 74C62 74 72 66 73 50C70 57 66 59 62 59Q50 55 38 59C34 59 30 57 27 50Z" fill="#4a3c35" opacity=".22"/><g class="pz-brows" fill="none" stroke="#3b302b" stroke-width="2.6" stroke-linecap="round"><path class="pz-bl" d="M33 34.5Q39 31.5 45 33.5"/><path class="pz-br" d="M55 33.5Q61 31.5 67 34.5"/></g><g class="pz-eyes"><ellipse cx="39" cy="43.5" rx="4.3" ry="3.7" fill="#fff"/><ellipse cx="61" cy="43.5" rx="4.3" ry="3.7" fill="#fff"/><g class="pz-pup" fill="#3a2a20"><circle cx="39" cy="44" r="2.1"/><circle cx="61" cy="44" r="2.1"/></g></g><g fill="none" stroke="#141414" stroke-width="2.6"><rect x="30" y="37" width="18" height="13" rx="2.5"/><rect x="52" y="37" width="18" height="13" rx="2.5"/><path d="M48 42Q50 40.5 52 42M30 41L25.5 40M70 41L74.5 40"/></g><path d="M32.5 39.5H36M54.5 39.5H58" stroke="#fff" stroke-width="1.2" opacity=".45"/><path d="M50 46Q47 53 48 55Q50 56.5 53 55" fill="none" stroke="#b97f5c" stroke-width="1.6" stroke-linecap="round"/><g fill="none" stroke="#7a3b2e" stroke-width="2.4" stroke-linecap="round"><path class="mo mo-smile" d="M41 61Q50 67 59 61"/><path class="mo mo-flat" d="M43 64Q50 61.5 57 64"/><path class="mo mo-hmm" d="M44 62.5Q48 61.5 56 64"/></g><g class="mo mo-grin"><path d="M40 60Q50 71 60 60Z" fill="#6e2a22"/><path d="M41.5 60.4Q50 63 58.5 60.4L58 62.2Q50 64.6 42 62.2Z" fill="#fff"/></g><ellipse class="mo mo-o" cx="50" cy="63" rx="3.2" ry="4" fill="#6e2a22"/></g></g><circle cx="50" cy="50" r="47" fill="none" style="stroke:var(--acc)" stroke-width="2.5"/></svg><div class="pzc"><div class="pzn">José Miguel Pérez</div><div class="pzb" id="pzSay" aria-live="polite"></div></div></div>
         <div class="gsbox" id="gsBox" hidden>
           <h3>You play</h3><div class="seg gsseg" id="gsSide" role="group" aria-label="You play"><button data-v="w"><span aria-hidden="true">♔ </span>White</button><button data-v="b"><span aria-hidden="true">♚ </span>Black</button><button data-v="r">Random</button></div>
           <h3>Perez plays</h3><div class="gslv" id="gsLvl" role="group" aria-label="Strength"></div><div id="gsLvlD"></div>
@@ -465,9 +491,9 @@ d.textContent=(/^es/i.test(navigator.language||'')?'La app no pudo arrancar en e
 window.addEventListener('error',function(e){if(!window.QG_OK&&e.message)window.QG_ERR(e.message)});
 window.addEventListener('load',function(){setTimeout(function(){if(!window.QG_OK)window.QG_ERR('startup did not finish')},4000)});
 </script>
-<script src="config.js?b=2026-12-19.7"></script>
+<script src="config.js?b=2026-12-19.8"></script>
 <script src="js/chess.js"></script>
-<script src="js/es.js?b=2026-12-19.7"></script>
+<script src="js/es.js?b=2026-12-19.8"></script>
 <script>
 'use strict';
 const {Pos,START,sq,name,uci}=Chess;
@@ -483,7 +509,7 @@ const SHAPES={
 };
 // ---------- storage ----------
 let S={};try{S=JSON.parse(localStorage.getItem('pb1')||'{}')||{}}catch(e){}
-if(S.side==null)S.side='w';if(S.sound==null)S.sound=true;if(S.coords==null)S.coords=true;if(S.cards==null)S.cards={};if(S.drillFrom==null)S.drillFrom=null;if(S.flipX==null)S.flipX=null;if(S.streak==null)S.streak={day:'',n:0};if(S.rec==null)S.rec={w:0,d:0,l:0};if(S.read==null)S.read={};if(S.guessed==null)S.guessed=[0,0];if(S.xPath==null)S.xPath=null;if(S.game==null)S.game=null;
+if(S.side==null)S.side='w';if(S.sound==null)S.sound=true;if(S.coach==null)S.coach=true;if(S.coords==null)S.coords=true;if(S.cards==null)S.cards={};if(S.drillFrom==null)S.drillFrom=null;if(S.flipX==null)S.flipX=null;if(S.streak==null)S.streak={day:'',n:0};if(S.rec==null)S.rec={w:0,d:0,l:0};if(S.read==null)S.read={};if(S.guessed==null)S.guessed=[0,0];if(S.xPath==null)S.xPath=null;if(S.game==null)S.game=null;
 const LANG=S.lang||(/^es\b/i.test(navigator.language||'')?'es':'en');document.documentElement.lang=LANG;
 function tr(s,...a){const r=LANG==='es'&&typeof ES!=='undefined'&&ES[s]!=null?ES[s]:s.replace(/^[a-z]+\|/,'');return a.length?r.replace(/\{(\d)\}/g,(_,i)=>a[i]):r}
 const sL=s=>LANG==='es'?String(s).replace(/[NBRQK]/g,x=>({N:'C',B:'A',R:'T',Q:'D',K:'R'})[x]):s; // Spanish piece letters in moves
@@ -986,9 +1012,16 @@ function perezBook(p){const n=TT&&TT[p.turn]&&TT[p.turn][p.key()];if(!n)return n
   const tot=ms.reduce((a,m)=>a+m.n,0);let r=Math.random()*tot;for(const m of ms){r-=m.n;if(r<=0)return{u:m.u,n:m.n,tot:n.n}}return{u:ms[0].u,n:ms[0].n,tot:n.n}}
 async function perezAI(p,lv){
   const c=await ENG.multi(p.fen(),{depth:lv.depth,n:5});if(!c.length)return null;
-  const best=Math.max(...c.map(x=>x.cp)),ok=c.filter(x=>x.cp>=best-lv.win&&(x.u.length<5||x.u[4]==='q'||x.cp===best));
+  const best=Math.max(...c.map(x=>x.cp));if(typeof GM!=='undefined')GM.ev=best;const ok=c.filter(x=>x.cp>=best-lv.win&&(x.u.length<5||x.u[4]==='q'||x.cp===best));
   const sc=ok.map(x=>(x.cp-best)/lv.temp+styleBonus(p,x.u)*30/lv.temp),mx=Math.max(...sc),e=sc.map(v=>Math.exp(v-mx)),t=e.reduce((a,b)=>a+b,0);
   let r=Math.random()*t;for(let i=0;i<ok.length;i++){r-=e[i];if(r<=0)return ok[i].u}return ok[0].u}if(S.showEval==null)S.showEval=false;
+
+// ---------- Perez's face: mood and speech bubble ----------
+const PZ={t:0,last:''};
+function pzBase(){return GM&&GM.ev!=null&&GM.ev<=-250?'worry':''}
+function pzMood(m,ms){$('#pzFace').setAttribute('class','pz'+(m?' m-'+m:''));clearTimeout(PZ.t);if(ms)PZ.t=setTimeout(()=>pzMood(pzBase()),ms)}
+function pzSay(lines,mood,ms,...a){if(!S.coach)return;const L=Array.isArray(lines)?lines:[lines];let k=L[Math.floor(Math.random()*L.length)];if(L.length>1&&k===PZ.last)k=L[(L.indexOf(k)+1)%L.length];PZ.last=k;
+  const b=$('#pzSay');b.innerHTML=tr(k,...a);b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop');if(mood!==undefined)pzMood(mood,ms)}
 const gb=Board('#gBoard','#gArrows',{onMove:u=>gUser(u)});
 let GM={};
 const lvT=i=>tr(LEVELS[i].t);
@@ -998,7 +1031,7 @@ $('#gFrom').onchange=()=>{if(GM.setup)gSetup()};
 function gStart(path,startPly){
   const from=$('#gFrom').value;
   if(!path)path=from==='start'?[]:from==='here'?(GM.herePath||[]):[];
-  GM={leftBook:false,view:null,path:path.slice(),pos:[new Pos()],sans:[],me:S.side,over:null,herePath:GM.herePath,think:false,review:null,gen:(GM.gen||0)+1,startPly:startPly==null?path.length:startPly};
+  GM={ev:null,leftBook:false,view:null,path:path.slice(),pos:[new Pos()],sans:[],me:S.side,over:null,herePath:GM.herePath,think:false,review:null,gen:(GM.gen||0)+1,startPly:startPly==null?path.length:startPly};
   for(const u of GM.path){const p=GM.pos[GM.pos.length-1],m=p.uciMove(u);GM.sans.push(p.san(m));GM.pos.push(p.push(m))}
   $('#gLevel').value=S.level;gb.flip(S.side==='b');$('#gReview').hidden=true;
   fbG('info',GM.path.length?tr('Game starts after {0}.',sL(lineText(GM.path))):tr(GM.me==='w'?'Your move.':'Perez is thinking…'));
@@ -1007,7 +1040,7 @@ function gStart(path,startPly){
 const gCur=()=>GM.pos[GM.pos.length-1];
 function gNewBtn(){const st=!!GM.setup,ov=!st&&!!GM.over;$('#gNew').innerHTML=st?'<span class="tl">'+tr('Start game')+'</span><span class="ts">'+tr('play|Start')+'</span>':ov?'<span class="tl">'+tr('Play again')+'</span><span class="ts">'+tr('Again')+'</span>':'<span class="tl">'+tr('New game')+'</span><span class="ts">'+tr('New')+'</span>';
   $('#gNew').setAttribute('aria-label',tr(st?'Start game':ov?'Play again':'New game'));['#gHint','#gUndo','#gResign'].forEach(q=>$(q).disabled=st||!!GM.over)}
-function gSetup(){ // choose side, strength and start before the clock of a game begins: nothing counts until you press Start game
+function gSetup(){setTimeout(()=>{if(GM.setup&&!$('#gsGo').disabled&&!PZ.greeted){PZ.greeted=1;pzSay(['Fancy a game?','Pick your colour and let\'s play.'],'')}},0); // choose side, strength and start before the clock of a game begins: nothing counts until you press Start game
   const from=$('#gFrom').value,path=from==='start'?[]:from==='here'?(GM.herePath||[]):[];
   GM={setup:true,herePath:GM.herePath,gen:(GM.gen||0)+1,path:null,pos:[new Pos()],sans:[],me:S.side,over:null};
   let p=new Pos();for(const u of path)p=p.playUci(u);
@@ -1029,7 +1062,7 @@ document.querySelectorAll('#gsSide button').forEach(b=>b.onclick=()=>{gsSide=b.d
 $('#gsGo').onclick=()=>{if(S.game){if(!confirm(tr('Abandon this game and start a new one? It counts as a loss.')))return;S.rec.l++;S.game=null;save()}
   const side=gsSide==='r'?(Math.random()<.5?'w':'b'):gsSide;if(side!==S.side)setSide(side);gb.flip(side==='b');gCount(()=>{gStart();gsDraw()})};
 // 3, 2, 1 over the board, then the game begins (as in En Prise)
-function gCount(done){const r=$('#gReady'),b=r.querySelector('b'),gen=GM.gen;let n=3;$('#gsGo').disabled=true;$('#gsResume').disabled=true;r.hidden=false;
+function gCount(done){const r=$('#gReady'),b=r.querySelector('b'),gen=GM.gen;let n=3;$('#gsGo').disabled=true;$('#gsResume').disabled=true;r.hidden=false;PZ.greeted=0;pzSay(['Good luck!','Let\'s go.'],'happy',1500);
   const step=()=>{if(GM.gen!==gen||cur!=='play'){r.hidden=true;$('#gsGo').disabled=false;$('#gsResume').disabled=false;return}
     if(!n){r.hidden=true;$('#gsGo').disabled=false;$('#gsResume').disabled=false;done();return}
     b.textContent=n;r.classList.remove('tick');void r.offsetWidth;r.classList.add('tick');snd('move');n--;setTimeout(step,650)};
@@ -1070,6 +1103,7 @@ function gUser(u){
   if(GM.over||GM.think||gCur().turn!==GM.me)return;
   const before=gCur().key(),san=sL(gCur().san(gCur().uciMove(u)));gPush(u);
   fbG('info',tr('You played {0}.',`<b>${esc(san)}</b>`)+bookNote(before,u));
+  if(gCur().inCheck()&&!gEnd())pzSay('Oh!','wow',1400);
   gAfter();
 }
 function gAfter(){const e=gEnd();if(e){gFinish(e);return}gDraw();gMaybeEngine()}
@@ -1077,12 +1111,20 @@ async function gMaybeEngine(){
   if(GM.over||gCur().turn===GM.me)return;
   const g=GM.gen,p=gCur(),lv=LEVELS[S.level],before=p.key();GM.think=true;gDraw();
   // in his games he plays what he played; after that the Perez AI chooses
-  const bk=perezBook(p);let u=bk&&bk.u,note='';
+  const bk=perezBook(p);let u=bk&&bk.u,note='',said=false;const prevEv=GM.ev;
+  if(!bk&&S.coach)pzMood('think');
   if(bk)note=' '+tr(bk.n>1?'As in {0} of his games.':'As in one of his games.',bk.n);
-  else{if(!GM.leftBook){GM.leftBook=true;note=' '+tr('<b>New territory:</b> no game of his reached this position, so the Perez AI decides from here, in his style.')}u=await perezAI(p,lv)}
+  else{if(!GM.leftBook){GM.leftBook=true;note=' '+tr('<b>New territory:</b> no game of his reached this position, so the Perez AI decides from here, in his style.')}u=await perezAI(p,lv);if(GM.leftBook&&note){pzSay('New territory. Now I have to think…','think');said=true}}
   await new Promise(r=>setTimeout(r,350));
   if(g!==GM.gen)return;GM.think=false;if(!u){gAfter();return}
-  const san=sL(p.san(p.uciMove(u)));gPush(u);
+  const san=sL(p.san(p.uciMove(u))),cap=/x/.test(san);gPush(u);
+  if(!bk&&!said&&prevEv!=null&&GM.ev!=null){const d=GM.ev-prevEv;
+    if(d>=200){pzSay(['Are you sure about that?','Thank you very much!'],'happy',2600);said=true}
+    else if(d<=-150){pzSay(['Good move!','Oh, I didn\'t see that.'],'wow',2600);said=true}}
+  if(!said&&gCur().inCheck()&&!gEnd()){pzSay('Check!','happy',1800);said=true}
+  if(!said&&bk&&(GM.sans.length<=2||Math.random()<.3)){pzSay(bk.n>1?'I\'ve played this in {0} of my games.':'I played this once in a real game.','happy',1800,bk.n);said=true}
+  if(!said)pzMood(cap?'happy':pzBase(),cap?1600:0);
+  if($('#pzFace').classList.contains('m-think'))pzMood(pzBase());
   let msg=$('#gFb').innerHTML;if($('#gFb').textContent.trim()===tr('Perez is thinking…'))msg='';fbG('info',msg+' '+tr('Perez played {0}.',`<b>${esc(san)}</b>`)+note);
   gAfter();
 }
@@ -1094,8 +1136,9 @@ function gView(i){ // look at any position of a finished game
 function gFinish(res){
   GM.over=res;gNewBtn();gb.enable(false);const [score,...why]=res.split(' ');
   const won=(score==='1-0'&&GM.me==='w')||(score==='0-1'&&GM.me==='b');
-  setTimeout(()=>snd(won?'win':score==='½-½'?'draw':'lose'),/checkmate/.test(res)?450:0);S.rec[won?'w':score==='½-½'?'d':'l']++;S.game=null;practised();save();
-  fbG(won?'ok':score.startsWith('½')?'info':'bad',`<b>${tr(score==='½-½'?'Draw':won?'You won':'Stockfish won')}</b> (${esc(tr(why.join(' ')))}). ${tr('Reviewing your moves…')}`);
+  setTimeout(()=>snd(won?'win':score==='½-½'?'draw':'lose'),/checkmate/.test(res)?450:0);S.rec[won?'w':score==='½-½'?'d':'l']++;
+  if(won)pzSay('Well played, you beat me!','wow');else if(score==='½-½')pzSay('A draw. Fair result.','');else pzSay(/resignation/.test(res)?'You resigned? Let\'s go again.':/checkmate/.test(res)?'Checkmate. Good game!':'Good game! Another one?','happy');S.game=null;practised();save();
+  fbG(won?'ok':score.startsWith('½')?'info':'bad',`<b>${tr(score==='½-½'?'Draw':won?'You won':'Perez won')}</b> (${esc(tr(why.join(' ')))}). ${tr('Reviewing your moves…')}`);
   gDraw();gReview();
 }
 async function gReview(){
@@ -1119,23 +1162,24 @@ async function gReview(){
   svg.innerHTML=`<polygon points="0,40 ${ev.map((e,i)=>`${i/(n-1||1)*400},${y(e)}`).join(' ')} 400,40" fill="#f2efe6" opacity=".85"/><line x1="0" y1="40" x2="400" y2="40" stroke="#33456b"/>`;
   $('#gRevList').querySelectorAll('.grow').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;gb.set(GM.pos[i],{lm:i?GM.path[i-1]:null,arrows:[[GM.path[i],'r']].concat(ev[i].best?[[ev[i].best,'g']]:[])});setBar($('#gEvbar'),evCp(ev[i]),gb.flipped)});
 }
-$('#gHint').onclick=async()=>{if(GM.setup||GM.over||GM.think||gCur().turn!==GM.me)return;GM.hints=(GM.hints||0)+1;$('#gHint').disabled=true;
+$('#gHint').onclick=async()=>{if(GM.setup||GM.over||GM.think||gCur().turn!==GM.me)return;GM.hints=(GM.hints||0)+1;pzSay('Need a hand?','');$('#gHint').disabled=true;
   const g=GM.gen,p=gCur(),r=await ENG.search(p.fen(),{depth:15});$('#gHint').disabled=false;if(g!==GM.gen||p!==gCur()||!r.best)return;
   gb.set(p,{lm:GM.path[GM.path.length-1],arrows:[[r.best,'g']],noAnim:true});gb.enable(true);fbG('info',tr('Hint: Stockfish likes {0} ({1}).',`<b>${esc(sL(p.san(p.uciMove(r.best))))}</b>`,evStr(r)))};
 $('#gPgn').onclick=async()=>{const res=(GM.over||'*').split(' ')[0].replace('½-½','1/2-1/2'),d=new Date();
-  const tags=[['Event','PerezBase'],['Date',`${d.getFullYear()}.${String(d.getMonth()+1).padStart(2,'0')}.${String(d.getDate()).padStart(2,'0')}`],['White',GM.me==='w'?tr('You'):'Stockfish '+lvT(S.level)],['Black',GM.me==='b'?tr('You'):'Stockfish '+lvT(S.level)],['Result',res]];
+  const tags=[['Event','PerezBase'],['Date',`${d.getFullYear()}.${String(d.getMonth()+1).padStart(2,'0')}.${String(d.getDate()).padStart(2,'0')}`],['White',GM.me==='w'?tr('You'):'Perez AI '+lvT(S.level)],['Black',GM.me==='b'?tr('You'):'Perez AI '+lvT(S.level)],['Result',res]];
   const pgn=tags.map(([k,v])=>`[${k} "${v}"]`).join('\n')+'\n\n'+lineText(GM.path)+' '+res+'\n';
   try{await navigator.clipboard.writeText(pgn);$('#gPgn').textContent=tr('Copied')}catch(e){prompt(tr('Copy the PGN:'),pgn)}setTimeout(()=>$('#gPgn').textContent=tr('Copy PGN'),1500)};
 $('#gNew').onclick=()=>{if(GM.setup){gStart();return}if(GM.over){gSetup();gStart();return}if(gActive()&&!confirm(tr('Abandon this game and start a new one? It counts as a loss.')))return;if(gActive()){S.rec.l++;save()}S.game=null;save();gSetup()};
 $('#gResign').onclick=()=>{if(!GM.setup&&!GM.over&&confirm(tr('Resign this game?')))gFinish((GM.me==='w'?'0-1':'1-0')+' resignation')};
 $('#gUndo').onclick=()=>{ // back to your previous turn
+  setTimeout(()=>{if(!GM.over&&!GM.setup)pzSay('Changed your mind?','')},0);
   if(GM.setup||GM.over||GM.think||GM.sans.length<=GM.startPly)return;
   do{GM.sans.pop();GM.pos.pop();GM.path.pop()}while(GM.sans.length>GM.startPly&&gCur().turn!==GM.me);gSave();
   fbG('info',tr('Move taken back.'));gDraw();gMaybeEngine()};
 $('#gEvalT').onclick=()=>{S.showEval=!S.showEval;save();if(!S.showEval){evalGen++;$('#gTitle').textContent=tr('Play Perez AI')}gDraw()};
 $('#tPlay').onclick=()=>{show('play');ENG.start();if(GM.path&&!GM.over&&!GM.setup)return;gsSide=null;gSetup()};
 function gHere(){if(gActive()){if(!confirm(tr('Abandon this game and start a new one? It counts as a loss.'))){$('#gFrom').value='start';return}S.rec.l++}S.game=null;save();gSetup()}
-function gResume(){const g=S.game;if(g.me!==S.side)setSide(g.me);S.level=g.level;try{gStart(g.path,g.startPly);fbG('info',tr('Game resumed.')+' '+(gCur().turn===GM.me?tr('Your move.'):''))}catch(e){S.game=null;save();gStart()}}
+function gResume(){const g=S.game;if(g.me!==S.side)setSide(g.me);S.level=g.level;try{gStart(g.path,g.startPly);pzSay('Where were we?','');fbG('info',tr('Game resumed.')+' '+(gCur().turn===GM.me?tr('Your move.'):''))}catch(e){S.game=null;save();gStart()}}
 $('#xDrill').onclick=()=>{const k=xKey();if(!T[k]){alert(tr('Drilling works inside his repertoire; go back to a position from his games.'));return}S.drillFrom=k;save();show('drill');D.sess=D.sess||[0,0];dChips();newLine(k)};
 $('#xPlay').onclick=()=>{GM.herePath=X.path.slice();$('#gFromHere').hidden=false;$('#gFrom').value='here';show('play');ENG.start();gHere()};
 
@@ -1333,7 +1377,7 @@ async function sbInit(){
 sbInit();
 
 // ---------- what's new ----------
-const NEWS=[{"id": "pb-2026-12-19d", "date": "2026-12-19", "en": ["<b>Play Perez AI:</b> a 3-2-1 countdown before the game starts, and once it does, the screen is just the board, his moves and the move list."], "es": ["<b>Jugar contra la IA de Pérez:</b> una cuenta atrás 3-2-1 antes de empezar, y durante la partida la pantalla muestra solo el tablero, sus jugadas y la lista de jugadas."]}, {"id": "pb-2026-12-19c", "date": "2026-12-19", "en": ["<b>Set up before you play:</b> Play Perez AI now opens a setup card. Choose White, Black or Random and how strong Perez plays, then press Start game. An unfinished game can be continued from the same card."], "es": ["<b>Prepara antes de jugar:</b> Jugar contra la IA de Pérez abre ahora una tarjeta de preparación. Elige blancas, negras o al azar y la fuerza de Pérez, y pulsa Empezar partida. Una partida sin terminar se puede continuar desde la misma tarjeta."]}, {"id": "pb-2026-12-19b", "date": "2026-12-19", "en": ["The game screen is now titled <b>Play Perez AI</b>, not Play Stockfish."], "es": ["La pantalla de partida ahora se llama <b>Jugar contra la IA de Pérez</b>, no Contra Stockfish."]}, {"id": "pb-2026-12-19a", "date": "2026-12-19", "en": ["<b>A look of its own:</b> navy and brass colours, a walnut board and serif titles, so PerezBase no longer looks like the opening trainers."], "es": ["<b>Un estilo propio:</b> colores azul marino y latón, un tablero de nogal y títulos con serifa, para que PerezBase ya no se parezca a los entrenadores de aperturas."]}, {"id": "pb-2026-12-18d", "date": "2026-12-18", "en": ["<b>Wrong guess?</b> The piece goes back and you try again. After three tries you get a hint: first which piece he moved, then his move. Only your first try counts."], "es": ["<b>¿Fallaste?</b> La pieza vuelve a su sitio y lo intentas de nuevo. Tras tres intentos tienes una pista: primero qué pieza movió y después su jugada. Solo cuenta el primer intento."]}, {"id": "pb-2026-12-18b", "date": "2026-12-18", "en": ["<b>Guess his moves:</b> play through his games guessing his moves, with what he plays in each opening position and a score at the end.", "<b>Play the Perez AI:</b> it plays his own opening moves, then chooses moves in his style, learned from his games."], "es": ["<b>Adivina sus jugadas:</b> recorre sus partidas adivinando sus jugadas, con lo que juega en cada posición de apertura y una puntuación al final.", "<b>Juega contra la IA de Pérez:</b> juega sus propias jugadas de apertura y después elige jugadas con su estilo, aprendido de sus partidas."]}, {"id": "pb-2026-12-18a", "date": "2026-12-18", "en": ["Welcome to <b>PerezBase</b>: José Miguel Pérez García's repertoire, built from 100 of his games."], "es": ["Bienvenido a <b>PerezBase</b>: el repertorio de José Miguel Pérez García, construido a partir de 100 de sus partidas."]}];
+const NEWS=[{"id": "pb-2026-12-19e", "date": "2026-12-19", "en": ["<b>Meet Perez:</b> a cartoon of him now sits beside the board in Play Perez AI. He blinks, thinks, smiles when it goes his way, frowns when it doesn't, and comments on the game. Turn it off in Settings. His face is also the new app icon."], "es": ["<b>Conoce a Pérez:</b> una caricatura suya aparece junto al tablero en Jugar contra la IA de Pérez. Parpadea, piensa, sonríe cuando le va bien, frunce el ceño cuando no, y comenta la partida. Se puede quitar en Ajustes. Su cara es también el nuevo icono de la app."]}, {"id": "pb-2026-12-19d", "date": "2026-12-19", "en": ["<b>Play Perez AI:</b> a 3-2-1 countdown before the game starts, and once it does, the screen is just the board, his moves and the move list."], "es": ["<b>Jugar contra la IA de Pérez:</b> una cuenta atrás 3-2-1 antes de empezar, y durante la partida la pantalla muestra solo el tablero, sus jugadas y la lista de jugadas."]}, {"id": "pb-2026-12-19c", "date": "2026-12-19", "en": ["<b>Set up before you play:</b> Play Perez AI now opens a setup card. Choose White, Black or Random and how strong Perez plays, then press Start game. An unfinished game can be continued from the same card."], "es": ["<b>Prepara antes de jugar:</b> Jugar contra la IA de Pérez abre ahora una tarjeta de preparación. Elige blancas, negras o al azar y la fuerza de Pérez, y pulsa Empezar partida. Una partida sin terminar se puede continuar desde la misma tarjeta."]}, {"id": "pb-2026-12-19b", "date": "2026-12-19", "en": ["The game screen is now titled <b>Play Perez AI</b>, not Play Stockfish."], "es": ["La pantalla de partida ahora se llama <b>Jugar contra la IA de Pérez</b>, no Contra Stockfish."]}, {"id": "pb-2026-12-19a", "date": "2026-12-19", "en": ["<b>A look of its own:</b> navy and brass colours, a walnut board and serif titles, so PerezBase no longer looks like the opening trainers."], "es": ["<b>Un estilo propio:</b> colores azul marino y latón, un tablero de nogal y títulos con serifa, para que PerezBase ya no se parezca a los entrenadores de aperturas."]}, {"id": "pb-2026-12-18d", "date": "2026-12-18", "en": ["<b>Wrong guess?</b> The piece goes back and you try again. After three tries you get a hint: first which piece he moved, then his move. Only your first try counts."], "es": ["<b>¿Fallaste?</b> La pieza vuelve a su sitio y lo intentas de nuevo. Tras tres intentos tienes una pista: primero qué pieza movió y después su jugada. Solo cuenta el primer intento."]}, {"id": "pb-2026-12-18b", "date": "2026-12-18", "en": ["<b>Guess his moves:</b> play through his games guessing his moves, with what he plays in each opening position and a score at the end.", "<b>Play the Perez AI:</b> it plays his own opening moves, then chooses moves in his style, learned from his games."], "es": ["<b>Adivina sus jugadas:</b> recorre sus partidas adivinando sus jugadas, con lo que juega en cada posición de apertura y una puntuación al final.", "<b>Juega contra la IA de Pérez:</b> juega sus propias jugadas de apertura y después elige jugadas con su estilo, aprendido de sus partidas."]}, {"id": "pb-2026-12-18a", "date": "2026-12-18", "en": ["Welcome to <b>PerezBase</b>: José Miguel Pérez García's repertoire, built from 100 of his games."], "es": ["Bienvenido a <b>PerezBase</b>: el repertorio de José Miguel Pérez García, construido a partir de 100 de sus partidas."]}];
 function newsShow(){const L=LANG==='es'?'es':'en';
   $('#newsBody').innerHTML=NEWS.map(n=>'<h3>'+new Date(n.date+'T12:00').toLocaleDateString(LANG,{day:'numeric',month:'long',year:'numeric'})+'</h3><ul>'+n[L].map(x=>'<li>'+x+'</li>').join('')+'</ul>').join('');
   $('#newsBack').hidden=false;$('#newsOk').focus();S.newsSeen=NEWS[0].id;saveLocal()}
@@ -1390,7 +1434,7 @@ $('#hSound').onclick=()=>{S.sound=!S.sound;save();renderHome();if(S.sound)snd('m
 $('#hSet').onclick=()=>{show('settings');renderSettings();if(SB.c&&!SB.user)capShow()};
 $('#hSync').onclick=()=>{show('settings');renderSettings();if(SB.c&&!SB.user)capShow();if(SB.user&&SB.err)syncNow();setTimeout(()=>{$('#acct').scrollIntoView({block:'start'});if(!SB.user)$('#acEmail').focus({preventScroll:true})},60)};
 function renderSettings(){
-  $('#setSound').classList.toggle('on',S.sound);$('#setCoords').classList.toggle('on',S.coords);$('#setEval').classList.toggle('on',S.showEval);
+  $('#setSound').classList.toggle('on',S.sound);$('#setCoach').classList.toggle('on',S.coach);$('#pzRow').hidden=!S.coach;$('#setCoords').classList.toggle('on',S.coords);$('#setEval').classList.toggle('on',S.showEval);
   document.querySelectorAll('#setSide button').forEach(b=>b.classList.toggle('on',b.dataset.side===S.side));
   document.body.classList.toggle('nocoords',!S.coords);
   document.querySelectorAll('#setLang button').forEach(b=>b.classList.toggle('on',b.dataset.l===LANG));
@@ -1398,6 +1442,7 @@ function renderSettings(){
 {const o=LANG==='es'?'en':'es';$('#hLangTxt').textContent=o==='es'?'Español':'English';$('#hLangTxt').dataset.s=o.toUpperCase();$('#hLang').setAttribute('aria-label',o==='es'?'Cambiar a español':'Switch to English');$('#hLang').onclick=()=>{S.lang=o;save();location.reload()}}
 document.querySelectorAll('#setLang button').forEach(b=>b.onclick=()=>{if(b.dataset.l===LANG)return;S.lang=b.dataset.l;save();location.reload()});
 $('#setSound').onclick=()=>{S.sound=!S.sound;save();renderSettings();if(S.sound)snd('move')};
+$('#setCoach').onclick=()=>{S.coach=!S.coach;save();renderSettings()};
 $('#setCoords').onclick=()=>{S.coords=!S.coords;save();renderSettings()};
 $('#setEval').onclick=()=>{S.showEval=!S.showEval;save();renderSettings()};
 document.querySelectorAll('#setSide button').forEach(b=>b.onclick=()=>{setSide(b.dataset.side);renderSettings()});
