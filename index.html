@@ -6,7 +6,7 @@
 <title>PerezBase: José Miguel Pérez García's repertoire</title>
 <meta name="description" content="Guess José Miguel Pérez García's moves in his own games, explore his openings and play the Perez AI, which plays like him.">
 <meta name="theme-color" content="#0f1729">
-<meta name="build" content="2026-12-19.1">
+<meta name="build" content="2026-12-19.2">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <link rel="manifest" href="manifest.webmanifest">
@@ -456,9 +456,9 @@ d.textContent=(/^es/i.test(navigator.language||'')?'La app no pudo arrancar en e
 window.addEventListener('error',function(e){if(!window.QG_OK&&e.message)window.QG_ERR(e.message)});
 window.addEventListener('load',function(){setTimeout(function(){if(!window.QG_OK)window.QG_ERR('startup did not finish')},4000)});
 </script>
-<script src="config.js?b=2026-12-19.1"></script>
+<script src="config.js?b=2026-12-19.2"></script>
 <script src="js/chess.js"></script>
-<script src="js/es.js?b=2026-12-19.1"></script>
+<script src="js/es.js?b=2026-12-19.2"></script>
 <script>
 'use strict';
 const {Pos,START,sq,name,uci}=Chess;
@@ -579,7 +579,7 @@ function push(st){history.pushState(st,'');depth++}
 let WAKE=null;
 function wakeSet(on){try{if(on&&!WAKE&&navigator.wakeLock&&document.visibilityState==='visible')navigator.wakeLock.request('screen').then(l=>{WAKE=l;l.addEventListener('release',()=>{if(WAKE===l)WAKE=null})}).catch(()=>{});else if(!on&&WAKE){WAKE.release();WAKE=null}}catch(e){}}
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')wakeSet(['drill','play','games','explore','plans'].includes(cur))});
-function show(s,fromBack){wakeSet(['drill','play','games','explore','plans'].includes(s));if(s!=='home')document.body.classList.remove('fit1','fit2','fit3');if(!fromBack&&s!=='home'&&s!==cur)push({s});SCREENS.forEach(x=>$('#'+x).hidden=x!==s);document.body.classList.toggle('home',s==='home');$('#title').textContent=tr(({explore:'Explore',drill:'Drill',games:'His games',plans:'Plans & traps',play:'Play Stockfish',settings:'Settings',mine:'My games'})[s]||'');$('#homeBtn').hidden=s==='home';window.scrollTo(0,0);cur=s;if(s==='home')renderHome()}
+function show(s,fromBack){wakeSet(['drill','play','games','explore','plans'].includes(s));if(s!=='home')document.body.classList.remove('fit1','fit2','fit3');if(!fromBack&&s!=='home'&&s!==cur)push({s});SCREENS.forEach(x=>$('#'+x).hidden=x!==s);document.body.classList.toggle('home',s==='home');$('#title').textContent=tr(({explore:'Explore',drill:'Drill',games:'His games',plans:'Plans & traps',play:'Play Perez AI',settings:'Settings',mine:'My games'})[s]||'');$('#homeBtn').hidden=s==='home';window.scrollTo(0,0);cur=s;if(s==='home')renderHome()}
 let cur='home';
 let goingHome=false;
 // Home always ends on the home screen: show it now, then drop the screens this visit added to the history
@@ -703,7 +703,7 @@ function dStep(){
   let nm=null;for(const kk of [k])if(T[kk]&&T[kk].name)nm=T[kk].name;
   $('#dName').textContent=nm?ON(nm):tr('Start position');$('#dLine').textContent=sL(lineText(D.path));
   const ends=myTurn(k)?!goodMoves(k).length:!oppMoves(k).length;
-  if(ends||D.path.length>=26){D.done=true;db.enable(false);fb('info','<b>'+tr('End of the line.')+'</b> '+tr(D.path.length>=30?"Fifteen moves deep: that's the end of the drilled repertoire here.":n&&n.moves.some(m=>m.n>0)?"That's as deep as his games go in this line; Explore and Play Stockfish can take you further.":'His games go different ways from here, so this is where his repertoire ends.')+(n&&n.ev?' '+tr('Stockfish: {0}.',evStr(n.ev)):'')+' '+tr('Press <b>Next line</b>.')+'<div class="fbbtns"><button class="ghost" id="dToX">'+tr('Explore from here')+'</button><button class="ghost" id="dToP">'+tr('Play Stockfish from here')+'</button></div>');
+  if(ends||D.path.length>=26){D.done=true;db.enable(false);fb('info','<b>'+tr('End of the line.')+'</b> '+tr(D.path.length>=30?"Fifteen moves deep: that's the end of the drilled repertoire here.":n&&n.moves.some(m=>m.n>0)?"That's as deep as his games go in this line; Explore and the Perez AI can take you further.":'His games go different ways from here, so this is where his repertoire ends.')+(n&&n.ev?' '+tr('Stockfish: {0}.',evStr(n.ev)):'')+' '+tr('Press <b>Next line</b>.')+'<div class="fbbtns"><button class="ghost" id="dToX">'+tr('Explore from here')+'</button><button class="ghost" id="dToP">'+tr('Play Perez AI from here')+'</button></div>');
     {const path=D.path.slice();$('#dToX').onclick=()=>{show('explore');xb.flip(S.side==='b');xGo(path)};$('#dToP').onclick=()=>{GM.herePath=path;$('#gFromHere').hidden=false;$('#gFrom').value='here';show('play');ENG.start();gHere()}}
     dStats();return}
   if(myTurn(k)){db.enable(true);D.tries=0;D.missed=false;if(!D.path.length||!D.fbKeep)fb('info',tr('Your move as {0}.',tr(S.side==='w'?'White':'Black')));D.fbKeep=false}
@@ -1104,7 +1104,7 @@ $('#gUndo').onclick=()=>{ // back to your previous turn
   if(GM.setup||GM.over||GM.think||GM.sans.length<=GM.startPly)return;
   do{GM.sans.pop();GM.pos.pop();GM.path.pop()}while(GM.sans.length>GM.startPly&&gCur().turn!==GM.me);gSave();
   fbG('info',tr('Move taken back.'));gDraw();gMaybeEngine()};
-$('#gEvalT').onclick=()=>{S.showEval=!S.showEval;save();if(!S.showEval){evalGen++;$('#gTitle').textContent=tr('Play Stockfish')}gDraw()};
+$('#gEvalT').onclick=()=>{S.showEval=!S.showEval;save();if(!S.showEval){evalGen++;$('#gTitle').textContent=tr('Play Perez AI')}gDraw()};
 $('#tPlay').onclick=()=>{show('play');ENG.start();if(S.game&&!GM.path)return gResume();if(!GM.path||GM.over)gSetup()};
 function gHere(){if(gActive()){if(!confirm(tr('Abandon this game and start a new one? It counts as a loss.'))){$('#gFrom').value='start';return}S.rec.l++}S.game=null;save();gSetup()}
 function gResume(){const g=S.game;if(g.me!==S.side)setSide(g.me);S.level=g.level;try{gStart(g.path,g.startPly);fbG('info',tr('Game resumed.')+' '+(gCur().turn===GM.me?tr('Your move.'):''))}catch(e){S.game=null;save();gStart()}}
@@ -1305,7 +1305,7 @@ async function sbInit(){
 sbInit();
 
 // ---------- what's new ----------
-const NEWS=[{"id": "pb-2026-12-19a", "date": "2026-12-19", "en": ["<b>A look of its own:</b> navy and brass colours, a walnut board and serif titles, so PerezBase no longer looks like the opening trainers."], "es": ["<b>Un estilo propio:</b> colores azul marino y latón, un tablero de nogal y títulos con serifa, para que PerezBase ya no se parezca a los entrenadores de aperturas."]}, {"id": "pb-2026-12-18d", "date": "2026-12-18", "en": ["<b>Wrong guess?</b> The piece goes back and you try again. After three tries you get a hint: first which piece he moved, then his move. Only your first try counts."], "es": ["<b>¿Fallaste?</b> La pieza vuelve a su sitio y lo intentas de nuevo. Tras tres intentos tienes una pista: primero qué pieza movió y después su jugada. Solo cuenta el primer intento."]}, {"id": "pb-2026-12-18b", "date": "2026-12-18", "en": ["<b>Guess his moves:</b> play through his games guessing his moves, with what he plays in each opening position and a score at the end.", "<b>Play the Perez AI:</b> it plays his own opening moves, then chooses moves in his style, learned from his games."], "es": ["<b>Adivina sus jugadas:</b> recorre sus partidas adivinando sus jugadas, con lo que juega en cada posición de apertura y una puntuación al final.", "<b>Juega contra la IA de Pérez:</b> juega sus propias jugadas de apertura y después elige jugadas con su estilo, aprendido de sus partidas."]}, {"id": "pb-2026-12-18a", "date": "2026-12-18", "en": ["Welcome to <b>PerezBase</b>: José Miguel Pérez García's repertoire, built from 100 of his games."], "es": ["Bienvenido a <b>PerezBase</b>: el repertorio de José Miguel Pérez García, construido a partir de 100 de sus partidas."]}];
+const NEWS=[{"id": "pb-2026-12-19b", "date": "2026-12-19", "en": ["The game screen is now titled <b>Play Perez AI</b>, not Play Stockfish."], "es": ["La pantalla de partida ahora se llama <b>Jugar contra la IA de Pérez</b>, no Contra Stockfish."]}, {"id": "pb-2026-12-19a", "date": "2026-12-19", "en": ["<b>A look of its own:</b> navy and brass colours, a walnut board and serif titles, so PerezBase no longer looks like the opening trainers."], "es": ["<b>Un estilo propio:</b> colores azul marino y latón, un tablero de nogal y títulos con serifa, para que PerezBase ya no se parezca a los entrenadores de aperturas."]}, {"id": "pb-2026-12-18d", "date": "2026-12-18", "en": ["<b>Wrong guess?</b> The piece goes back and you try again. After three tries you get a hint: first which piece he moved, then his move. Only your first try counts."], "es": ["<b>¿Fallaste?</b> La pieza vuelve a su sitio y lo intentas de nuevo. Tras tres intentos tienes una pista: primero qué pieza movió y después su jugada. Solo cuenta el primer intento."]}, {"id": "pb-2026-12-18b", "date": "2026-12-18", "en": ["<b>Guess his moves:</b> play through his games guessing his moves, with what he plays in each opening position and a score at the end.", "<b>Play the Perez AI:</b> it plays his own opening moves, then chooses moves in his style, learned from his games."], "es": ["<b>Adivina sus jugadas:</b> recorre sus partidas adivinando sus jugadas, con lo que juega en cada posición de apertura y una puntuación al final.", "<b>Juega contra la IA de Pérez:</b> juega sus propias jugadas de apertura y después elige jugadas con su estilo, aprendido de sus partidas."]}, {"id": "pb-2026-12-18a", "date": "2026-12-18", "en": ["Welcome to <b>PerezBase</b>: José Miguel Pérez García's repertoire, built from 100 of his games."], "es": ["Bienvenido a <b>PerezBase</b>: el repertorio de José Miguel Pérez García, construido a partir de 100 de sus partidas."]}];
 function newsShow(){const L=LANG==='es'?'es':'en';
   $('#newsBody').innerHTML=NEWS.map(n=>'<h3>'+new Date(n.date+'T12:00').toLocaleDateString(LANG,{day:'numeric',month:'long',year:'numeric'})+'</h3><ul>'+n[L].map(x=>'<li>'+x+'</li>').join('')+'</ul>').join('');
   $('#newsBack').hidden=false;$('#newsOk').focus();S.newsSeen=NEWS[0].id;saveLocal()}

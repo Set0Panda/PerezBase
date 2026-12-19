@@ -294,6 +294,7 @@ const ES={
 "he moved his {0} on {1}.":"movió su {0} de {1}.",
 "He played {0}.":"Él jugó {0}.",
 "Play it on the board to go on.":"Juégala en el tablero para seguir.",
+"That's as deep as his games go in this line; Explore and the Perez AI can take you further.":"Hasta aquí llegan sus partidas en esta línea; Explorar y la IA de Pérez te llevan más lejos.","Play Perez AI from here":"Jugar contra la IA de Pérez desde aquí",
 // lessons
 "Why 2.c4?":"¿Por qué 2.c4?",
 "White offers the c-pawn to pull Black's d-pawn away from the centre. If Black takes, White's e- and d-pawns can take over the middle of the board.":"Las Blancas ofrecen el peón c para alejar del centro el peón d de las Negras. Si las Negras capturan, los peones e y d de las Blancas pueden adueñarse del centro del tablero.",
