@@ -6,7 +6,7 @@
 <title>PerezBase: José Miguel Pérez García's repertoire</title>
 <meta name="description" content="Guess José Miguel Pérez García's moves in his own games, explore his openings and play the Perez AI, which plays like him.">
 <meta name="theme-color" content="#0f1729">
-<meta name="build" content="2026-12-19.8">
+<meta name="build" content="2026-12-19.9">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <link rel="manifest" href="manifest.webmanifest">
@@ -139,6 +139,10 @@ body.nocoords .co{display:none}
 @keyframes pzLook{0%,100%{transform:none}30%{transform:translate(-1.6px,-1px)}65%{transform:translate(1.6px,-1px)}}
 @keyframes pzNod{0%,100%{transform:none}50%{transform:translateY(2px)}}
 @keyframes pzPop{from{transform:scale(.94);opacity:.4}to{transform:none;opacity:1}}
+#pzSay:empty,#vzSay:empty{visibility:hidden}
+.pzsm .pz{width:84px;height:84px}
+@media (max-width:820px){.pzsm .pz{width:60px;height:60px}.pzsm .pzn{font-size:13px;margin-bottom:2px}.pzsm .pzb{font-size:13px;padding:6px 9px}#lzRow{margin:0 0 8px}#vzRow{position:sticky;top:-12px;z-index:3;background:var(--card);margin:6px -12px 6px;padding:6px 12px;border-bottom:1px solid var(--line)}}
+@media (max-width:820px) and (max-height:760px){body.gsetup #play .split>div:first-child .navrow{display:none}body.gsetup .pz{width:64px;height:64px}body.gsetup #gsLvlD{display:none}body.gsetup .gsbox h3{margin:6px 0 4px}body.gsetup #gsGo{margin-top:8px}}
 @media (prefers-reduced-motion:reduce){.pz *,.pzb.pop{animation:none!important;transition:none!important}}
 @media (max-width:820px){#gTitle{display:none}.pz{width:84px;height:84px}.pzrow{gap:11px;margin:4px 0 6px}.pzn{font-size:14px;margin-bottom:3px}.pzb{font-size:14px;padding:7px 10px}}
 
@@ -399,6 +403,7 @@ button.lnk{background:none;border:0;padding:0;color:var(--acc);font:inherit;font
   <section id="games" hidden>
     <div id="gList">
       <div class="panel">
+        <div class="pzrow pzsm" id="lzRow"><div class="pzslot"></div><div class="pzc"><div class="pzn">José Miguel Pérez</div><div class="pzb" id="lzSay">Pick one of my games. Can you guess my moves?</div></div></div>
         <div class="navrow" style="margin-top:0"><input class="search" id="gSearch" placeholder="Search players, events, years…" style="flex:2;min-width:180px"><select id="gLine"></select><select id="gCol"></select><button class="ghost" id="gRandom">Random game</button></div>
         <div class="glist" id="gRows" style="margin-top:10px"></div>
       </div>
@@ -411,6 +416,7 @@ button.lnk{background:none;border:0;padding:0;color:var(--acc);font:inherit;font
         <div class="panel">
           <button class="ghost" id="vList" style="float:right">All games</button>
           <h2 id="vTitle"></h2><div class="sub" id="vSub"></div>
+          <div class="pzrow pzsm" id="vzRow"><div class="pzslot"></div><div class="pzc"><div class="pzn">José Miguel Pérez</div><div class="pzb" id="vzSay" aria-live="polite"></div></div></div>
           <div class="evline"><span class="evnum" id="vEv">–</span><span class="sub" id="vEvTxt"></span></div>
           <div class="fb info" id="vFb" hidden></div>
           <button class="ghost" id="vAnalyse" hidden style="margin-top:8px">Analyse with Stockfish</button>
@@ -491,9 +497,9 @@ d.textContent=(/^es/i.test(navigator.language||'')?'La app no pudo arrancar en e
 window.addEventListener('error',function(e){if(!window.QG_OK&&e.message)window.QG_ERR(e.message)});
 window.addEventListener('load',function(){setTimeout(function(){if(!window.QG_OK)window.QG_ERR('startup did not finish')},4000)});
 </script>
-<script src="config.js?b=2026-12-19.8"></script>
+<script src="config.js?b=2026-12-19.9"></script>
 <script src="js/chess.js"></script>
-<script src="js/es.js?b=2026-12-19.8"></script>
+<script src="js/es.js?b=2026-12-19.9"></script>
 <script>
 'use strict';
 const {Pos,START,sq,name,uci}=Chess;
@@ -880,6 +886,7 @@ function vGuess(u){
   if(!ok){ // wrong: the piece goes back and you try again; after 3 tries a hint is offered
     if(first){V.miss=true;V.score[1]++;S.guessed[1]++;save()}
     V.tries=(V.tries||0)+1;snd('bad');e.className='fb bad';
+    if(inOther)pzSay('I played that in other games!','wow',1800);else pzSay(V.tries>=3?'Stuck? Try the hint.':['No, not this time.','Try again.','Hmm, not quite.'],'worry',1500);
     e.innerHTML=(inOther?'<b>≈</b> '+tr('He played {0} here in other games, but not in this one.',`<b>${esc(san)}</b>`)+' '+tr('Try again.'):'<b>✗ '+tr('Not his move. Try again.')+'</b>')
       +(V.tries>=3?` <button class="lnk" id="vHint">${tr(V.hint?'Show his move':'Hint')}</button>`:'')+` <span class="sub">${tr('Score {0}/{1}',V.score[0],V.score[1])}</span>`;
     vb.set(p,{lm:V.hint?want.slice(0,2)+want.slice(0,2):(V.i?V.moves[V.i-1]:null)});vb.enable(true);
@@ -887,13 +894,15 @@ function vGuess(u){
   if(first){V.score[0]++;V.score[1]++;S.guessed[0]++;S.guessed[1]++;save()}
   V.miss=false;V.tries=0;V.hint=0;e.className='fb ok';
   let h=first?`<b>✓ ${esc(san)}</b> — `+tr('he played it.'):`<b>${esc(san)}</b> — `+tr("that's his move.");
-  if(stats)h+=stats;else if(!V.leftRep&&V.i>0){V.leftRep=true;h+=' <span class="sub">'+tr('From here this game is new: no other game of his reached this position.')+'</span>'}
+  if(stats)h+=stats;else if(!V.leftRep&&V.i>0){V.leftRep=true;pzSay('From here I was on my own.','think',2200);h+=' <span class="sub">'+tr('From here this game is new: no other game of his reached this position.')+'</span>'}
   h+=` <span class="sub">${tr('Score {0}/{1}',V.score[0],V.score[1])}</span>`;
+  if(Date.now()-PZ.at>60){if(first&&Math.random()<.45)pzSay(['Exactly!','That\'s what I played.','Yes, that\'s me.'],'happy',1500);else if(!first)pzSay('There you go.','',0);else if(Date.now()-PZ.at>3500)$('#vzSay').textContent=''}
   e.innerHTML=h;vAt(V.i+1);vAutoOpp();vMaybeDone();
 }
 function vHint(){ // first: which piece; then: the whole move
   const want=V.moves[V.i],p=V.pos[V.i],e=$('#vFb');V.hint=(V.hint||0)+1;
   const pc=p.b[(want.charCodeAt(0)-97)+8*(+want[1]-1)],names={P:'pawn',N:'knight',B:'bishop',R:'rook',Q:'queen',K:'king'};
+  pzSay(V.hint===1?'Look at that piece.':'This is what I played.','',0);
   if(V.hint===1){vb.set(p,{lm:want.slice(0,2)+want.slice(0,2)});e.className='fb info';e.innerHTML='<b>'+tr('Hint:')+'</b> '+tr('he moved his {0} on {1}.',tr(names[pc.toUpperCase()]),want.slice(0,2))+` <button class="lnk" id="vHint">${tr('Show his move')}</button>`;$('#vHint').onclick=vHint}
   else{vb.set(p,{lm:want.slice(0,2)+want.slice(0,2),arrows:[[want,'g']]});e.className='fb info';e.innerHTML='<b>'+tr('He played {0}.',esc(sL(V.sans[V.i])))+'</b> '+tr('Play it on the board to go on.')}
   vb.enable(true)}
@@ -903,12 +912,14 @@ function vAutoOpp(){ // in guess mode his opponent's moves play themselves
 function vMaybeDone(){ // end of the game in guess mode: score it and offer the next one
   if(!V.guess||V.i<V.moves.length||!V.score[1]||V.doneShown)return;V.doneShown=true;
   const pct=Math.round(100*V.score[0]/V.score[1]),old=S.gs[V.g.id];if(!old||V.score[0]/V.score[1]>old[0]/old[1])S.gs[V.g.id]=V.score.slice();save();
+  pzSay(pct>=70?'Impressive, you know my games!':pct>=40?'Not bad. Try another one?':'That one was tricky. Another?',pct>=40?'happy':'',0);
   const e=$('#vFb');e.hidden=false;e.className='fb ok';
   e.innerHTML=`<b>${tr('Game over: {0}',esc(V.g.r||''))}</b> — `+tr('you guessed {0} of his {1} moves ({2}%).',V.score[0],V.score[1],pct)+` <button class="lnk" id="vNext">${tr('Next game')} ›</button>`;
   $('#vNext').onclick=()=>openGame(nextGame(),0);
 }
 function vGuessSet(on){V.guess=on;V.score=[0,0];V.leftRep=false;V.doneShown=false;V.miss=false;V.tries=0;V.hint=0;const b=$('#vGuess'),l=on?['Show the moves','Show']:['Guess the moves','Guess'];
   b.querySelector('.tl').textContent=tr(l[0]);b.querySelector('.ts').textContent=tr(l[1]);b.setAttribute('aria-label',tr(l[0]));b.setAttribute('aria-pressed',String(on));
+  if(on)setTimeout(()=>pzSay(['Can you guess what I played?','Let\'s see if you know me.'],''),0);else{$('#vzSay').textContent='';pzMood('')}
   const e=$('#vFb');e.hidden=!on;e.className='fb info';e.textContent=on?tr('Guess his moves as {0}; his opponent plays by itself.',tr(V.g.me==='b'?'Black':'White')):'';vAt(V.i);if(on)vAutoOpp()}
 $('#vGuess').onclick=()=>vGuessSet(!V.guess);
 $('#vStart').onclick=()=>vAt(0);$('#vBack').onclick=()=>vAt(V.i-1);$('#vFwd').onclick=()=>vAt(V.i+1);$('#vEnd').onclick=()=>vAt(V.moves.length);
@@ -1017,11 +1028,15 @@ async function perezAI(p,lv){
   let r=Math.random()*t;for(let i=0;i<ok.length;i++){r-=e[i];if(r<=0)return ok[i].u}return ok[0].u}if(S.showEval==null)S.showEval=false;
 
 // ---------- Perez's face: mood and speech bubble ----------
-const PZ={t:0,last:''};
-function pzBase(){return GM&&GM.ev!=null&&GM.ev<=-250?'worry':''}
-function pzMood(m,ms){$('#pzFace').setAttribute('class','pz'+(m?' m-'+m:''));clearTimeout(PZ.t);if(ms)PZ.t=setTimeout(()=>pzMood(pzBase()),ms)}
+const PZ={t:0,last:'',at:0};
+// copies of his face for the game list and the game screen
+[['vz','#vzRow'],['lz','#lzRow']].forEach(([k,row])=>{const h=$('#pzFace').outerHTML.replace('id="pzFace"','id="'+k+'Face"').replace(/pzc/g,k+'c');$(row+' .pzslot').outerHTML=h});
+const pzRows=()=>['#pzRow','#vzRow','#lzRow'].forEach(q=>$(q).hidden=!S.coach);pzRows();
+const pzEl=()=>cur==='games'?($('#gView').hidden?['#lzFace','#lzSay']:['#vzFace','#vzSay']):['#pzFace','#pzSay'];
+function pzBase(){return cur==='play'&&GM&&GM.ev!=null&&GM.ev<=-250?'worry':''}
+function pzMood(m,ms){$(pzEl()[0]).setAttribute('class','pz'+(m?' m-'+m:''));clearTimeout(PZ.t);if(ms)PZ.t=setTimeout(()=>pzMood(pzBase()),ms)}
 function pzSay(lines,mood,ms,...a){if(!S.coach)return;const L=Array.isArray(lines)?lines:[lines];let k=L[Math.floor(Math.random()*L.length)];if(L.length>1&&k===PZ.last)k=L[(L.indexOf(k)+1)%L.length];PZ.last=k;
-  const b=$('#pzSay');b.innerHTML=tr(k,...a);b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop');if(mood!==undefined)pzMood(mood,ms)}
+  PZ.at=Date.now();const b=$(pzEl()[1]);b.innerHTML=tr(k,...a);b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop');if(mood!==undefined)pzMood(mood,ms)}
 const gb=Board('#gBoard','#gArrows',{onMove:u=>gUser(u)});
 let GM={};
 const lvT=i=>tr(LEVELS[i].t);
@@ -1050,7 +1065,7 @@ function gSetup(){setTimeout(()=>{if(GM.setup&&!$('#gsGo').disabled&&!PZ.greeted
   fbG('info','');gsDraw();gNewBtn();
 }
 let gsSide=null;
-function gsDraw(){const on=!!GM.setup;$('#gsBox').hidden=!on;$('#gPlayArea').hidden=on;$('#gNote').hidden=!on;document.querySelector('#play .navrow').style.visibility=on?'hidden':'';
+function gsDraw(){const on=!!GM.setup;$('#gsBox').hidden=!on;$('#gPlayArea').hidden=on;$('#gNote').hidden=!on;document.querySelector('#play .navrow').style.visibility=on?'hidden':'';document.body.classList.toggle('gsetup',on);
   if(!on)return;if(!gsSide)gsSide=S.side;
   document.querySelectorAll('#gsSide button').forEach(b=>b.classList.toggle('on',b.dataset.v===gsSide));if(gsSide!=='r')gb.flip(gsSide==='b');
   $('#gsLvl').innerHTML=LEVELS.map((l,i)=>`<button data-i="${i}" class="${i===S.level?'on':''}" aria-pressed="${i===S.level}"><b>${tr(l.t)}</b><span>${tr(l.d)}</span></button>`).join('');
@@ -1125,6 +1140,7 @@ async function gMaybeEngine(){
   if(!said&&bk&&(GM.sans.length<=2||Math.random()<.3)){pzSay(bk.n>1?'I\'ve played this in {0} of my games.':'I played this once in a real game.','happy',1800,bk.n);said=true}
   if(!said)pzMood(cap?'happy':pzBase(),cap?1600:0);
   if($('#pzFace').classList.contains('m-think'))pzMood(pzBase());
+  if(!said&&Date.now()-PZ.at>3500)$('#pzSay').textContent='';
   let msg=$('#gFb').innerHTML;if($('#gFb').textContent.trim()===tr('Perez is thinking…'))msg='';fbG('info',msg+' '+tr('Perez played {0}.',`<b>${esc(san)}</b>`)+note);
   gAfter();
 }
@@ -1377,7 +1393,7 @@ async function sbInit(){
 sbInit();
 
 // ---------- what's new ----------
-const NEWS=[{"id": "pb-2026-12-19e", "date": "2026-12-19", "en": ["<b>Meet Perez:</b> a cartoon of him now sits beside the board in Play Perez AI. He blinks, thinks, smiles when it goes his way, frowns when it doesn't, and comments on the game. Turn it off in Settings. His face is also the new app icon."], "es": ["<b>Conoce a Pérez:</b> una caricatura suya aparece junto al tablero en Jugar contra la IA de Pérez. Parpadea, piensa, sonríe cuando le va bien, frunce el ceño cuando no, y comenta la partida. Se puede quitar en Ajustes. Su cara es también el nuevo icono de la app."]}, {"id": "pb-2026-12-19d", "date": "2026-12-19", "en": ["<b>Play Perez AI:</b> a 3-2-1 countdown before the game starts, and once it does, the screen is just the board, his moves and the move list."], "es": ["<b>Jugar contra la IA de Pérez:</b> una cuenta atrás 3-2-1 antes de empezar, y durante la partida la pantalla muestra solo el tablero, sus jugadas y la lista de jugadas."]}, {"id": "pb-2026-12-19c", "date": "2026-12-19", "en": ["<b>Set up before you play:</b> Play Perez AI now opens a setup card. Choose White, Black or Random and how strong Perez plays, then press Start game. An unfinished game can be continued from the same card."], "es": ["<b>Prepara antes de jugar:</b> Jugar contra la IA de Pérez abre ahora una tarjeta de preparación. Elige blancas, negras o al azar y la fuerza de Pérez, y pulsa Empezar partida. Una partida sin terminar se puede continuar desde la misma tarjeta."]}, {"id": "pb-2026-12-19b", "date": "2026-12-19", "en": ["The game screen is now titled <b>Play Perez AI</b>, not Play Stockfish."], "es": ["La pantalla de partida ahora se llama <b>Jugar contra la IA de Pérez</b>, no Contra Stockfish."]}, {"id": "pb-2026-12-19a", "date": "2026-12-19", "en": ["<b>A look of its own:</b> navy and brass colours, a walnut board and serif titles, so PerezBase no longer looks like the opening trainers."], "es": ["<b>Un estilo propio:</b> colores azul marino y latón, un tablero de nogal y títulos con serifa, para que PerezBase ya no se parezca a los entrenadores de aperturas."]}, {"id": "pb-2026-12-18d", "date": "2026-12-18", "en": ["<b>Wrong guess?</b> The piece goes back and you try again. After three tries you get a hint: first which piece he moved, then his move. Only your first try counts."], "es": ["<b>¿Fallaste?</b> La pieza vuelve a su sitio y lo intentas de nuevo. Tras tres intentos tienes una pista: primero qué pieza movió y después su jugada. Solo cuenta el primer intento."]}, {"id": "pb-2026-12-18b", "date": "2026-12-18", "en": ["<b>Guess his moves:</b> play through his games guessing his moves, with what he plays in each opening position and a score at the end.", "<b>Play the Perez AI:</b> it plays his own opening moves, then chooses moves in his style, learned from his games."], "es": ["<b>Adivina sus jugadas:</b> recorre sus partidas adivinando sus jugadas, con lo que juega en cada posición de apertura y una puntuación al final.", "<b>Juega contra la IA de Pérez:</b> juega sus propias jugadas de apertura y después elige jugadas con su estilo, aprendido de sus partidas."]}, {"id": "pb-2026-12-18a", "date": "2026-12-18", "en": ["Welcome to <b>PerezBase</b>: José Miguel Pérez García's repertoire, built from 100 of his games."], "es": ["Bienvenido a <b>PerezBase</b>: el repertorio de José Miguel Pérez García, construido a partir de 100 de sus partidas."]}];
+const NEWS=[{"id": "pb-2026-12-19f", "date": "2026-12-19", "en": ["<b>Perez in his games:</b> his face now also sits in His games and Guess his moves, reacting to your guesses.","<b>Fixes:</b> Perez's speech bubble clears when he has nothing new to say, Start game fits on small phones, and in Spanish all his openings now have Spanish names."], "es": ["<b>Pérez en sus partidas:</b> su cara aparece también en Sus partidas y Adivina sus jugadas, y reacciona a tus intentos.","<b>Arreglos:</b> el bocadillo de Pérez se vacía cuando no tiene nada nuevo que decir, el botón Empezar partida cabe en móviles pequeños, y en español todas sus aperturas tienen ya nombre en español."]}, {"id": "pb-2026-12-19e", "date": "2026-12-19", "en": ["<b>Meet Perez:</b> a cartoon of him now sits beside the board in Play Perez AI. He blinks, thinks, smiles when it goes his way, frowns when it doesn't, and comments on the game. Turn it off in Settings. His face is also the new app icon."], "es": ["<b>Conoce a Pérez:</b> una caricatura suya aparece junto al tablero en Jugar contra la IA de Pérez. Parpadea, piensa, sonríe cuando le va bien, frunce el ceño cuando no, y comenta la partida. Se puede quitar en Ajustes. Su cara es también el nuevo icono de la app."]}, {"id": "pb-2026-12-19d", "date": "2026-12-19", "en": ["<b>Play Perez AI:</b> a 3-2-1 countdown before the game starts, and once it does, the screen is just the board, his moves and the move list."], "es": ["<b>Jugar contra la IA de Pérez:</b> una cuenta atrás 3-2-1 antes de empezar, y durante la partida la pantalla muestra solo el tablero, sus jugadas y la lista de jugadas."]}, {"id": "pb-2026-12-19c", "date": "2026-12-19", "en": ["<b>Set up before you play:</b> Play Perez AI now opens a setup card. Choose White, Black or Random and how strong Perez plays, then press Start game. An unfinished game can be continued from the same card."], "es": ["<b>Prepara antes de jugar:</b> Jugar contra la IA de Pérez abre ahora una tarjeta de preparación. Elige blancas, negras o al azar y la fuerza de Pérez, y pulsa Empezar partida. Una partida sin terminar se puede continuar desde la misma tarjeta."]}, {"id": "pb-2026-12-19b", "date": "2026-12-19", "en": ["The game screen is now titled <b>Play Perez AI</b>, not Play Stockfish."], "es": ["La pantalla de partida ahora se llama <b>Jugar contra la IA de Pérez</b>, no Contra Stockfish."]}, {"id": "pb-2026-12-19a", "date": "2026-12-19", "en": ["<b>A look of its own:</b> navy and brass colours, a walnut board and serif titles, so PerezBase no longer looks like the opening trainers."], "es": ["<b>Un estilo propio:</b> colores azul marino y latón, un tablero de nogal y títulos con serifa, para que PerezBase ya no se parezca a los entrenadores de aperturas."]}, {"id": "pb-2026-12-18d", "date": "2026-12-18", "en": ["<b>Wrong guess?</b> The piece goes back and you try again. After three tries you get a hint: first which piece he moved, then his move. Only your first try counts."], "es": ["<b>¿Fallaste?</b> La pieza vuelve a su sitio y lo intentas de nuevo. Tras tres intentos tienes una pista: primero qué pieza movió y después su jugada. Solo cuenta el primer intento."]}, {"id": "pb-2026-12-18b", "date": "2026-12-18", "en": ["<b>Guess his moves:</b> play through his games guessing his moves, with what he plays in each opening position and a score at the end.", "<b>Play the Perez AI:</b> it plays his own opening moves, then chooses moves in his style, learned from his games."], "es": ["<b>Adivina sus jugadas:</b> recorre sus partidas adivinando sus jugadas, con lo que juega en cada posición de apertura y una puntuación al final.", "<b>Juega contra la IA de Pérez:</b> juega sus propias jugadas de apertura y después elige jugadas con su estilo, aprendido de sus partidas."]}, {"id": "pb-2026-12-18a", "date": "2026-12-18", "en": ["Welcome to <b>PerezBase</b>: José Miguel Pérez García's repertoire, built from 100 of his games."], "es": ["Bienvenido a <b>PerezBase</b>: el repertorio de José Miguel Pérez García, construido a partir de 100 de sus partidas."]}];
 function newsShow(){const L=LANG==='es'?'es':'en';
   $('#newsBody').innerHTML=NEWS.map(n=>'<h3>'+new Date(n.date+'T12:00').toLocaleDateString(LANG,{day:'numeric',month:'long',year:'numeric'})+'</h3><ul>'+n[L].map(x=>'<li>'+x+'</li>').join('')+'</ul>').join('');
   $('#newsBack').hidden=false;$('#newsOk').focus();S.newsSeen=NEWS[0].id;saveLocal()}
@@ -1434,7 +1450,7 @@ $('#hSound').onclick=()=>{S.sound=!S.sound;save();renderHome();if(S.sound)snd('m
 $('#hSet').onclick=()=>{show('settings');renderSettings();if(SB.c&&!SB.user)capShow()};
 $('#hSync').onclick=()=>{show('settings');renderSettings();if(SB.c&&!SB.user)capShow();if(SB.user&&SB.err)syncNow();setTimeout(()=>{$('#acct').scrollIntoView({block:'start'});if(!SB.user)$('#acEmail').focus({preventScroll:true})},60)};
 function renderSettings(){
-  $('#setSound').classList.toggle('on',S.sound);$('#setCoach').classList.toggle('on',S.coach);$('#pzRow').hidden=!S.coach;$('#setCoords').classList.toggle('on',S.coords);$('#setEval').classList.toggle('on',S.showEval);
+  $('#setSound').classList.toggle('on',S.sound);$('#setCoach').classList.toggle('on',S.coach);pzRows();$('#setCoords').classList.toggle('on',S.coords);$('#setEval').classList.toggle('on',S.showEval);
   document.querySelectorAll('#setSide button').forEach(b=>b.classList.toggle('on',b.dataset.side===S.side));
   document.body.classList.toggle('nocoords',!S.coords);
   document.querySelectorAll('#setLang button').forEach(b=>b.classList.toggle('on',b.dataset.l===LANG));
