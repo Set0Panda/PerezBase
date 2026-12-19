@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>PerezBase: José Miguel Pérez García's repertoire</title>
 <meta name="description" content="Guess José Miguel Pérez García's moves in his own games, explore his openings and play the Perez AI, which plays like him.">
-<meta name="theme-color" content="#16241a">
-<meta name="build" content="2026-12-18.43">
+<meta name="theme-color" content="#0f1729">
+<meta name="build" content="2026-12-19.1">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <link rel="manifest" href="manifest.webmanifest">
@@ -21,29 +21,29 @@
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <style>
-:root{color-scheme:dark;--bg:#14301f;--card:#1c3f2a;--card2:#24503a;--line:rgba(243,236,217,.14);--ink:#f3ecd9;--mute:#b7c4b2;--acc:#f2b632;--accd:#a87a14;--ok:#7cf0b0;--bad:#ff6b4a;--lt:#efe6cf;--dk:#78a06f;--wbar:#f2efe6;--bbar:#1a1714}
+:root{color-scheme:dark;--bg:#0f1729;--card:#17223a;--card2:#1e2c49;--line:rgba(236,228,210,.13);--ink:#efe8d8;--mute:#a7b1c6;--acc:#d9b46a;--accd:#8e6f2e;--accInk:#141c30;--well:#0b1221;--ok:#7cf0b0;--bad:#ff6b4a;--lt:#ecd7b2;--dk:#a5764d;--wbar:#f2efe6;--bbar:#1a1714;--serif:'Iowan Old Style','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif}
 @font-face{font-family:'Archivo';font-weight:500 900;font-display:swap;src:url(fonts/archivo-latin.woff2) format('woff2')}
 @font-face{font-family:'Inter';font-weight:400 700;font-display:swap;src:url(fonts/inter-latin.woff2) format('woff2')}
 *{box-sizing:border-box}
 html,body{margin:0;color:var(--ink);font:15px/1.5 Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
-body{background:var(--bg) radial-gradient(ellipse 70% 40% at 50% 0%,rgba(242,182,50,.10),transparent 70%) no-repeat;min-height:100vh;min-height:100dvh}
-body::before{content:"";position:fixed;inset:0;z-index:-1;background:repeating-conic-gradient(rgba(243,236,217,.028) 0 25%,transparent 0 50%) 0 0/64px 64px}
+body{background:var(--bg) radial-gradient(ellipse 80% 45% at 50% 0%,rgba(217,180,106,.13),transparent 70%) no-repeat;min-height:100vh;min-height:100dvh}
+body::before{content:"";position:fixed;inset:0;z-index:-1;background:repeating-linear-gradient(135deg,rgba(236,228,210,.022) 0 1px,transparent 1px 14px)}
 button{font:inherit;color:inherit}
 a{color:var(--acc)}
-h1,h2,h3,.tile b,.big{font-family:Archivo,Inter,sans-serif}
+h1,h2,h3,.tile b{font-family:var(--serif)}.big{font-family:Archivo,Inter,sans-serif}
 .ghost{background:rgba(243,236,217,.07);border:1px solid var(--line);border-radius:12px;padding:8px 13px;cursor:pointer;font-weight:600}
 .ghost:hover{background:rgba(243,236,217,.13)}
 .ghost:disabled{opacity:.45;cursor:default}
-.ghost.on{background:var(--acc);color:#231703;border-color:var(--acc)}
-.big{background:var(--acc);color:#231703;border:0;border-radius:14px;padding:11px 18px;font-weight:800;font-size:16px;cursor:pointer;box-shadow:0 5px 0 var(--accd),0 10px 20px rgba(0,0,0,.3);transition:transform .1s,box-shadow .1s}
+.ghost.on{background:var(--acc);color:var(--accInk);border-color:var(--acc)}
+.big{background:var(--acc);color:var(--accInk);border:0;border-radius:14px;padding:11px 18px;font-weight:800;font-size:16px;cursor:pointer;box-shadow:0 5px 0 var(--accd),0 10px 20px rgba(0,0,0,.3);transition:transform .1s,box-shadow .1s}
 .big:active{transform:translateY(4px);box-shadow:0 1px 0 var(--accd)}
 .seg{display:inline-flex;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:rgba(243,236,217,.05)}
 .seg button{background:none;border:0;padding:8px 13px;cursor:pointer;font-weight:600}
-.seg button.on{background:var(--acc);color:#231703;font-weight:800}
+.seg button.on{background:var(--acc);color:var(--accInk);font-weight:800}
 [hidden]{display:none!important}
 .app{max-width:1200px;margin:0 auto;padding:max(12px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-left)) 40px}
 header.top{display:flex;align-items:center;gap:10px;margin-bottom:12px}
-header.top h1{font:900 21px/1.1 Archivo,sans-serif;margin:0;flex:1;letter-spacing:.2px}
+header.top h1{font:700 22px/1.1 var(--serif);margin:0;flex:1;letter-spacing:.2px}
 header.top h1 small{display:block;font-size:12px;font-weight:500;color:var(--mute)}
 @media(max-width:560px){header.top h1{font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}header.top h1 small{display:none}.seg button{padding:7px 9px}}
 
@@ -57,15 +57,15 @@ body.home header.top{display:none}
 .ib svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .logo{align-self:center;width:118px;height:118px;border-radius:28px;padding:4px;background:#0f2418;border:3px solid #c9a23a;box-shadow:0 12px 30px rgba(0,0,0,.45),inset 0 0 0 2px rgba(0,0,0,.35)}
 .logo svg{display:block;width:100%;height:100%}
-.ttl{margin:8px 0 0;display:grid;font:900 clamp(36px,10.5vw,48px)/.95 Archivo,Inter,sans-serif;text-transform:uppercase;letter-spacing:.01em}
+.ttl{margin:8px 0 0;display:grid;font:700 clamp(38px,11vw,52px)/.95 var(--serif);letter-spacing:.005em}.ttl b{font-style:italic}
 .ttl span{color:var(--ink)}.ttl b{color:var(--acc)}
 .stripe{align-self:center;width:96px;height:8px;border-radius:3px;margin-top:2px;background:repeating-linear-gradient(90deg,var(--lt) 0 12px,var(--dk) 12px 24px)}
 .tag{margin:4px 0 0;color:var(--mute);font-size:15.5px}
 .hstats{margin:0 0 4px;display:flex;justify-content:center;flex-wrap:wrap;gap:4px 10px;font-weight:700;font-size:14px;color:var(--acc)}
 .hstats .sep{color:var(--mute);opacity:.6}
 .upd{margin:0 auto;display:flex;align-items:center;gap:12px;max-width:100%;padding:5px 5px 5px 16px;border-radius:999px;border:0;background:var(--ink);color:var(--bg);font:500 14px/1.2 Inter,sans-serif;box-shadow:0 6px 24px rgba(0,0,0,.45);cursor:pointer}
-.upd b{padding:6px 14px;border-radius:999px;background:var(--acc);color:#231703;font-weight:800}
-.playBtn{position:relative;display:flex;align-items:center;justify-content:center;min-height:74px;padding:0 60px;border:0;border-radius:18px;background:var(--acc);color:#231703;font:900 34px/1 Archivo,sans-serif;cursor:pointer;box-shadow:0 7px 0 var(--accd),0 16px 28px rgba(0,0,0,.35);transition:transform .1s,box-shadow .1s}
+.upd b{padding:6px 14px;border-radius:999px;background:var(--acc);color:var(--accInk);font-weight:800}
+.playBtn{position:relative;display:flex;align-items:center;justify-content:center;min-height:74px;padding:0 60px;border:0;border-radius:18px;background:var(--acc);color:var(--accInk);font:900 34px/1 Archivo,sans-serif;cursor:pointer;box-shadow:0 7px 0 var(--accd),0 16px 28px rgba(0,0,0,.35);transition:transform .1s,box-shadow .1s}
 .playBtn svg{position:absolute;left:24px;top:50%;transform:translateY(-50%);width:38px;height:38px;fill:currentColor}
 .playBtn small{position:absolute;right:20px;top:50%;transform:translateY(-50%);font:800 13px/1 Inter,sans-serif;background:rgba(35,23,3,.16);padding:6px 9px;border-radius:999px}
 .playBtn:hover{filter:brightness(1.05)}
@@ -82,10 +82,10 @@ body.home header.top{display:none}
 .tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .tiles.t3{grid-template-columns:1fr}
 #hGoTxt{font-size:.78em;white-space:nowrap}
-.tile{display:flex;flex-direction:column;align-items:center;gap:3px;padding:14px 10px 12px;border-radius:16px;border:0;background:var(--card2);cursor:pointer;box-shadow:0 5px 0 rgba(0,0,0,.35);transition:transform .1s,box-shadow .1s,background .15s;text-align:center}
+.tile{display:flex;flex-direction:column;align-items:center;gap:3px;padding:14px 10px 12px;border-radius:10px;border:1px solid var(--line);border-top:2px solid var(--acc);background:var(--card2);cursor:pointer;box-shadow:0 8px 18px rgba(0,0,0,.28);transition:transform .1s,box-shadow .1s,background .15s;text-align:center}
 .tile:hover{background:#2b5d43}
 .tile:active{transform:translateY(3px);box-shadow:0 2px 0 rgba(0,0,0,.35)}
-.tile b{font:800 18px/1.15 Archivo,sans-serif}
+.tile b{font:700 18.5px/1.15 var(--serif)}
 .tile em{font-style:normal;font-size:12.5px;font-weight:600;color:var(--mute);line-height:1.35}
 .tile em{min-width:0;max-width:100%;overflow:hidden;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2}.tile b{min-width:0;overflow-wrap:anywhere}
 .hstats.tight{font-size:12.5px;gap:3px 7px}
@@ -127,7 +127,7 @@ body.nocoords .co{display:none}
 .board{display:grid;grid-template-columns:repeat(8,1fr);aspect-ratio:1;border-radius:8px;overflow:hidden;user-select:none;container-type:inline-size}
 .sq{position:relative;border:0;padding:0;margin:0;background:var(--lt);display:grid;place-items:center;cursor:pointer;aspect-ratio:1}
 .sq.d{background:var(--dk)}
-.sq.lm{background:#e8d77a}.sq.d.lm{background:#b9b24f}
+.sq.lm{background:#f0d98c}.sq.d.lm{background:#c79a52}
 .sq.sel{box-shadow:inset 0 0 0 4px #f0a04b}
 .sq.tgt::after{content:"";position:absolute;width:28%;height:28%;border-radius:50%;background:rgba(20,30,20,.35)}
 .sq.tgt.cap::after{width:84%;height:84%;background:none;border:5px solid rgba(20,30,20,.35)}
@@ -172,17 +172,17 @@ table.mv td.bar{width:38%}
 .fb.ok{border-left:5px solid var(--ok)}.fb.bad{border-left:5px solid var(--bad)}.fb.info{border-left:5px solid var(--acc)}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
 .chip{background:var(--card2);border:1px solid var(--line);border-radius:999px;padding:4px 10px;font-size:13px;cursor:pointer}
-.chip.on{background:var(--acc);color:#1c1408;border-color:var(--acc);font-weight:700}
+.chip.on{background:var(--acc);color:var(--accInk);border-color:var(--acc);font-weight:700}
 .stat{display:flex;gap:14px;flex-wrap:wrap;color:var(--mute);font-size:13px}
 .stat b{color:var(--ink)}
 /* games */
 .moves{display:flex;flex-wrap:wrap;gap:2px 4px;max-height:260px;overflow:auto;margin-top:8px;font-variant-numeric:tabular-nums}
 .moves button{background:none;border:0;padding:2px 4px;border-radius:5px;cursor:pointer}
-.moves button.cur{background:var(--acc);color:#1c1408;font-weight:700}
+.moves button.cur{background:var(--acc);color:var(--accInk);font-weight:700}
 .moves .n{color:var(--mute);padding:2px 0 2px 4px}
-.graph{width:100%;height:80px;display:block;margin-top:8px;background:#132018;border-radius:8px;cursor:pointer}
-input.search{width:100%;background:#132018;border:1px solid var(--line);border-radius:10px;padding:8px 10px;color:var(--ink);font:inherit}
-select{background:#132018;border:1px solid var(--line);border-radius:10px;padding:7px 8px;color:var(--ink);font:inherit;max-width:100%}
+.graph{width:100%;height:80px;display:block;margin-top:8px;background:var(--well);border-radius:8px;cursor:pointer}
+input.search{width:100%;background:var(--well);border:1px solid var(--line);border-radius:10px;padding:8px 10px;color:var(--ink);font:inherit}
+select{background:var(--well);border:1px solid var(--line);border-radius:10px;padding:7px 8px;color:var(--ink);font:inherit;max-width:100%}
 /* plans */
 .lesson p{margin:8px 0}
 .lesson h3{margin:4px 0}
@@ -456,9 +456,9 @@ d.textContent=(/^es/i.test(navigator.language||'')?'La app no pudo arrancar en e
 window.addEventListener('error',function(e){if(!window.QG_OK&&e.message)window.QG_ERR(e.message)});
 window.addEventListener('load',function(){setTimeout(function(){if(!window.QG_OK)window.QG_ERR('startup did not finish')},4000)});
 </script>
-<script src="config.js?b=2026-12-18.43"></script>
+<script src="config.js?b=2026-12-19.1"></script>
 <script src="js/chess.js"></script>
-<script src="js/es.js?b=2026-12-18.43"></script>
+<script src="js/es.js?b=2026-12-19.1"></script>
 <script>
 'use strict';
 const {Pos,START,sq,name,uci}=Chess;
@@ -1305,7 +1305,7 @@ async function sbInit(){
 sbInit();
 
 // ---------- what's new ----------
-const NEWS=[{"id": "pb-2026-12-18d", "date": "2026-12-18", "en": ["<b>Wrong guess?</b> The piece goes back and you try again. After three tries you get a hint: first which piece he moved, then his move. Only your first try counts."], "es": ["<b>¿Fallaste?</b> La pieza vuelve a su sitio y lo intentas de nuevo. Tras tres intentos tienes una pista: primero qué pieza movió y después su jugada. Solo cuenta el primer intento."]}, {"id": "pb-2026-12-18b", "date": "2026-12-18", "en": ["<b>Guess his moves:</b> play through his games guessing his moves, with what he plays in each opening position and a score at the end.", "<b>Play the Perez AI:</b> it plays his own opening moves, then chooses moves in his style, learned from his games."], "es": ["<b>Adivina sus jugadas:</b> recorre sus partidas adivinando sus jugadas, con lo que juega en cada posición de apertura y una puntuación al final.", "<b>Juega contra la IA de Pérez:</b> juega sus propias jugadas de apertura y después elige jugadas con su estilo, aprendido de sus partidas."]}, {"id": "pb-2026-12-18a", "date": "2026-12-18", "en": ["Welcome to <b>PerezBase</b>: José Miguel Pérez García's repertoire, built from 100 of his games."], "es": ["Bienvenido a <b>PerezBase</b>: el repertorio de José Miguel Pérez García, construido a partir de 100 de sus partidas."]}];
+const NEWS=[{"id": "pb-2026-12-19a", "date": "2026-12-19", "en": ["<b>A look of its own:</b> navy and brass colours, a walnut board and serif titles, so PerezBase no longer looks like the opening trainers."], "es": ["<b>Un estilo propio:</b> colores azul marino y latón, un tablero de nogal y títulos con serifa, para que PerezBase ya no se parezca a los entrenadores de aperturas."]}, {"id": "pb-2026-12-18d", "date": "2026-12-18", "en": ["<b>Wrong guess?</b> The piece goes back and you try again. After three tries you get a hint: first which piece he moved, then his move. Only your first try counts."], "es": ["<b>¿Fallaste?</b> La pieza vuelve a su sitio y lo intentas de nuevo. Tras tres intentos tienes una pista: primero qué pieza movió y después su jugada. Solo cuenta el primer intento."]}, {"id": "pb-2026-12-18b", "date": "2026-12-18", "en": ["<b>Guess his moves:</b> play through his games guessing his moves, with what he plays in each opening position and a score at the end.", "<b>Play the Perez AI:</b> it plays his own opening moves, then chooses moves in his style, learned from his games."], "es": ["<b>Adivina sus jugadas:</b> recorre sus partidas adivinando sus jugadas, con lo que juega en cada posición de apertura y una puntuación al final.", "<b>Juega contra la IA de Pérez:</b> juega sus propias jugadas de apertura y después elige jugadas con su estilo, aprendido de sus partidas."]}, {"id": "pb-2026-12-18a", "date": "2026-12-18", "en": ["Welcome to <b>PerezBase</b>: José Miguel Pérez García's repertoire, built from 100 of his games."], "es": ["Bienvenido a <b>PerezBase</b>: el repertorio de José Miguel Pérez García, construido a partir de 100 de sus partidas."]}];
 function newsShow(){const L=LANG==='es'?'es':'en';
   $('#newsBody').innerHTML=NEWS.map(n=>'<h3>'+new Date(n.date+'T12:00').toLocaleDateString(LANG,{day:'numeric',month:'long',year:'numeric'})+'</h3><ul>'+n[L].map(x=>'<li>'+x+'</li>').join('')+'</ul>').join('');
   $('#newsBack').hidden=false;$('#newsOk').focus();S.newsSeen=NEWS[0].id;saveLocal()}
