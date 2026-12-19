@@ -6,7 +6,7 @@
 <title>PerezBase: José Miguel Pérez García's repertoire</title>
 <meta name="description" content="Guess José Miguel Pérez García's moves in his own games, explore his openings and play the Perez AI, which plays like him.">
 <meta name="theme-color" content="#0f1729">
-<meta name="build" content="2026-12-19.2">
+<meta name="build" content="2026-12-19.3">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <link rel="manifest" href="manifest.webmanifest">
@@ -55,7 +55,7 @@ body.home header.top{display:none}
 .ib{width:44px;height:44px;border-radius:50%;border:0;background:rgba(243,236,217,.09);display:grid;place-items:center;cursor:pointer;padding:0}
 .ib:hover{background:rgba(243,236,217,.16)}
 .ib svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.logo{align-self:center;width:118px;height:118px;border-radius:28px;padding:4px;background:#0f2418;border:3px solid #c9a23a;box-shadow:0 12px 30px rgba(0,0,0,.45),inset 0 0 0 2px rgba(0,0,0,.35)}
+.logo{align-self:center;width:118px;height:118px;border-radius:28px;padding:4px;background:#14203a;border:3px solid #c9a23a;box-shadow:0 12px 30px rgba(0,0,0,.45),inset 0 0 0 2px rgba(0,0,0,.35)}
 .logo svg{display:block;width:100%;height:100%}
 .ttl{margin:8px 0 0;display:grid;font:700 clamp(38px,11vw,52px)/.95 var(--serif);letter-spacing:.005em}.ttl b{font-style:italic}
 .ttl span{color:var(--ink)}.ttl b{color:var(--acc)}
@@ -83,7 +83,7 @@ body.home header.top{display:none}
 .tiles.t3{grid-template-columns:1fr}
 #hGoTxt{font-size:.78em;white-space:nowrap}
 .tile{display:flex;flex-direction:column;align-items:center;gap:3px;padding:14px 10px 12px;border-radius:10px;border:1px solid var(--line);border-top:2px solid var(--acc);background:var(--card2);cursor:pointer;box-shadow:0 8px 18px rgba(0,0,0,.28);transition:transform .1s,box-shadow .1s,background .15s;text-align:center}
-.tile:hover{background:#2b5d43}
+.tile:hover{background:#26385c}
 .tile:active{transform:translateY(3px);box-shadow:0 2px 0 rgba(0,0,0,.35)}
 .tile b{font:700 18.5px/1.15 var(--serif)}
 .tile em{font-style:normal;font-size:12.5px;font-weight:600;color:var(--mute);line-height:1.35}
@@ -105,7 +105,7 @@ body.home header.top{display:none}
 .sw.on{background:var(--acc)}.sw.on::after{left:23px}
 body.nocoords .co{display:none}
 /* promotion picker and check */
-.promo{position:absolute;inset:0;background:rgba(10,18,12,.72);display:grid;place-items:center;z-index:3;border-radius:8px}
+.promo{position:absolute;inset:0;background:rgba(8,12,22,.72);display:grid;place-items:center;z-index:3;border-radius:8px}
 .promo div{display:flex;gap:6px;background:var(--card);padding:8px;border-radius:12px;border:1px solid var(--line)}
 .promo button{width:64px;height:64px;border-radius:10px;border:1px solid var(--line);background:var(--lt);cursor:pointer;padding:4px}
 .sq.chk{background:radial-gradient(circle,#ff5a3a 0,#ff5a3a55 45%,transparent 72%),var(--lt)}
@@ -129,10 +129,10 @@ body.nocoords .co{display:none}
 .sq.d{background:var(--dk)}
 .sq.lm{background:#f0d98c}.sq.d.lm{background:#c79a52}
 .sq.sel{box-shadow:inset 0 0 0 4px #f0a04b}
-.sq.tgt::after{content:"";position:absolute;width:28%;height:28%;border-radius:50%;background:rgba(20,30,20,.35)}
-.sq.tgt.cap::after{width:84%;height:84%;background:none;border:5px solid rgba(20,30,20,.35)}
+.sq.tgt::after{content:"";position:absolute;width:28%;height:28%;border-radius:50%;background:rgba(30,20,12,.35)}
+.sq.tgt.cap::after{width:84%;height:84%;background:none;border:5px solid rgba(30,20,12,.35)}
 .sq.good{box-shadow:inset 0 0 0 4px var(--ok)}.sq.badm{box-shadow:inset 0 0 0 4px var(--bad)}
-.co{position:absolute;font:600 max(9px,2.2cqw)/1 Inter,sans-serif;opacity:.75;pointer-events:none;color:#2c4a2a}
+.co{position:absolute;font:600 max(9px,2.2cqw)/1 Inter,sans-serif;opacity:.75;pointer-events:none;color:#4a3524}
 .sq.d .co{color:var(--lt)}
 .co.r{top:4%;left:5%}.co.f{bottom:4%;right:6%}
 .pc{display:block;width:90%;height:90%;pointer-events:none}
@@ -153,7 +153,7 @@ body.nocoords .co{display:none}
 .wdb .w{background:var(--wbar);color:#222}.wdb .d{background:#8c938c;color:#111}.wdb .b{background:var(--bbar);color:#ddd}
 table.mv{width:100%;border-collapse:collapse;margin-top:6px;font-variant-numeric:tabular-nums}
 table.mv th{font-size:11px;color:var(--mute);text-align:left;font-weight:600;padding:4px 6px;border-bottom:1px solid var(--line)}
-table.mv td{padding:6px;border-bottom:1px solid #2b4537;cursor:pointer}
+table.mv td{padding:6px;border-bottom:1px solid #26355a;cursor:pointer}
 table.mv tr:hover td{background:var(--card2)}
 table.mv td.s{font-weight:700;white-space:nowrap}
 table.mv td.num{text-align:right;white-space:nowrap;color:var(--mute)}
@@ -194,8 +194,8 @@ select{background:var(--well);border:1px solid var(--line);border-radius:10px;pa
 .msum{display:grid;gap:4px;margin:10px 0;font-size:13.5px}.msum .ln{display:flex;justify-content:space-between;gap:8px;border-bottom:1px solid var(--line);padding:4px 0}.msum .ln span:last-child{color:var(--mute);white-space:nowrap}
 .grow .won{color:var(--ok)}.grow .lost{color:var(--bad)}.grow .dev{color:var(--acc)}
 .mcard{border:1px solid var(--acc);border-radius:14px;padding:12px 14px;margin:10px 0;font-size:14px;line-height:1.45;text-align:left}.mcard p{margin:6px 0 10px}.mcard .acbtns .ghost{flex:1 1 100%}
-.newsback{position:fixed;inset:0;z-index:50;background:rgba(6,12,8,.72);display:grid;place-items:center;padding:16px}.newsback[hidden]{display:none}
-.newscard{background:var(--bg2,#1d3324);border:1px solid var(--line);border-radius:18px;padding:18px 18px 14px;width:min(440px,100%);max-height:calc(100dvh - 32px);overflow:auto;text-align:left;box-shadow:0 18px 50px rgba(0,0,0,.5)}
+.newsback{position:fixed;inset:0;z-index:50;background:rgba(5,9,18,.74);display:grid;place-items:center;padding:16px}.newsback[hidden]{display:none}
+.newscard{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 18px 14px;width:min(440px,100%);max-height:calc(100dvh - 32px);overflow:auto;text-align:left;box-shadow:0 18px 50px rgba(0,0,0,.5)}
 .newscard h2{margin:0 0 6px}.newscard h3{font-size:13px;color:var(--mute);margin:12px 0 4px;font-weight:600}.newscard ul{margin:0;padding-left:18px;display:grid;gap:6px;font-size:14px;line-height:1.45}.newscard .big{width:100%;margin-top:14px}
 .linkbtn{background:none;border:0;padding:0;color:var(--acc);font:inherit;font-weight:600;text-decoration:underline;cursor:pointer}
 .xtools{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:2px 0 6px;font-size:13px}.xtools a{color:var(--acc);white-space:nowrap;text-decoration:none;font-weight:600}
@@ -456,9 +456,9 @@ d.textContent=(/^es/i.test(navigator.language||'')?'La app no pudo arrancar en e
 window.addEventListener('error',function(e){if(!window.QG_OK&&e.message)window.QG_ERR(e.message)});
 window.addEventListener('load',function(){setTimeout(function(){if(!window.QG_OK)window.QG_ERR('startup did not finish')},4000)});
 </script>
-<script src="config.js?b=2026-12-19.2"></script>
+<script src="config.js?b=2026-12-19.3"></script>
 <script src="js/chess.js"></script>
-<script src="js/es.js?b=2026-12-19.2"></script>
+<script src="js/es.js?b=2026-12-19.3"></script>
 <script>
 'use strict';
 const {Pos,START,sq,name,uci}=Chess;
@@ -829,10 +829,10 @@ function vAt(i){
   vGraphCursor();
 }
 function vGraph(){
-  const e=V.g.ev,svg=$('#vGraph');if(!e){svg.innerHTML='<text x="200" y="45" fill="#a9bcae" font-size="12" text-anchor="middle">'+tr('No engine analysis stored for this game')+'</text>';return}
+  const e=V.g.ev,svg=$('#vGraph');if(!e){svg.innerHTML='<text x="200" y="45" fill="#a7b1c6" font-size="12" text-anchor="middle">'+tr('No engine analysis stored for this game')+'</text>';return}
   const n=e.length,y=v=>{const c=v==null?0:typeof v==='string'?(v.includes('-')?-1000:1000):v;return 40-40*(2/(1+Math.exp(-Math.max(-1000,Math.min(1000,c))/250))-1)};
   const pts=e.map((v,i)=>`${(i+1)/n*400},${y(v)}`).join(' ');
-  svg.innerHTML=`<polygon points="0,40 ${pts} 400,40" fill="#f2efe6" opacity=".85"/><line x1="0" y1="40" x2="400" y2="40" stroke="#3a5747"/><line id="vCur" x1="0" y1="0" x2="0" y2="80" stroke="#f0a04b" stroke-width="2"/>`;
+  svg.innerHTML=`<polygon points="0,40 ${pts} 400,40" fill="#f2efe6" opacity=".85"/><line x1="0" y1="40" x2="400" y2="40" stroke="#33456b"/><line id="vCur" x1="0" y1="0" x2="0" y2="80" stroke="#f0a04b" stroke-width="2"/>`;
   svg.onclick=ev=>{const r=svg.getBoundingClientRect();vAt(Math.round((ev.clientX-r.left)/r.width*n))};
 }
 function vGraphCursor(){const l=$('#vCur');if(l&&V.g.ev){const x=V.i/V.g.ev.length*400;l.setAttribute('x1',x);l.setAttribute('x2',x)}}
@@ -1088,7 +1088,7 @@ async function gReview(){
   $('#gRevList').innerHTML=rows.join('')||'<span class="sub">'+tr('No mistakes found at this depth. Well played.')+'</span>';
   GM.ev=ev;$('#gFb').innerHTML=$('#gFb').innerHTML.replace(tr('Reviewing your moves…'),rows.length?tr('Your mistakes are listed below; tap one to see the better move.'):tr('No mistakes found.'));
   const svg=$('#gGraph'),n=ev.length,y=e=>{const c=Math.max(-1000,Math.min(1000,val(e)));return 40-40*(2/(1+Math.exp(-c/250))-1)};
-  svg.innerHTML=`<polygon points="0,40 ${ev.map((e,i)=>`${i/(n-1||1)*400},${y(e)}`).join(' ')} 400,40" fill="#f2efe6" opacity=".85"/><line x1="0" y1="40" x2="400" y2="40" stroke="#3a5747"/>`;
+  svg.innerHTML=`<polygon points="0,40 ${ev.map((e,i)=>`${i/(n-1||1)*400},${y(e)}`).join(' ')} 400,40" fill="#f2efe6" opacity=".85"/><line x1="0" y1="40" x2="400" y2="40" stroke="#33456b"/>`;
   $('#gRevList').querySelectorAll('.grow').forEach(b=>b.onclick=()=>{const i=+b.dataset.i;gb.set(GM.pos[i],{lm:i?GM.path[i-1]:null,arrows:[[GM.path[i],'r']].concat(ev[i].best?[[ev[i].best,'g']]:[])});setBar($('#gEvbar'),evCp(ev[i]),gb.flipped)});
 }
 $('#gHint').onclick=async()=>{if(GM.setup||GM.over||GM.think||gCur().turn!==GM.me)return;GM.hints=(GM.hints||0)+1;$('#gHint').disabled=true;
