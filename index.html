@@ -6,7 +6,7 @@
 <title>PerezBase: José Miguel Pérez García's repertoire</title>
 <meta name="description" content="Guess José Miguel Pérez García's moves in his own games, explore his openings and play the Perez AI, which plays like him.">
 <meta name="theme-color" content="#0f1729">
-<meta name="build" content="2026-12-19.4">
+<meta name="build" content="2026-12-19.5">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <link rel="manifest" href="manifest.webmanifest">
@@ -465,9 +465,9 @@ d.textContent=(/^es/i.test(navigator.language||'')?'La app no pudo arrancar en e
 window.addEventListener('error',function(e){if(!window.QG_OK&&e.message)window.QG_ERR(e.message)});
 window.addEventListener('load',function(){setTimeout(function(){if(!window.QG_OK)window.QG_ERR('startup did not finish')},4000)});
 </script>
-<script src="config.js?b=2026-12-19.4"></script>
+<script src="config.js?b=2026-12-19.5"></script>
 <script src="js/chess.js"></script>
-<script src="js/es.js?b=2026-12-19.4"></script>
+<script src="js/es.js?b=2026-12-19.5"></script>
 <script>
 'use strict';
 const {Pos,START,sq,name,uci}=Chess;
@@ -588,7 +588,7 @@ function push(st){history.pushState(st,'');depth++}
 let WAKE=null;
 function wakeSet(on){try{if(on&&!WAKE&&navigator.wakeLock&&document.visibilityState==='visible')navigator.wakeLock.request('screen').then(l=>{WAKE=l;l.addEventListener('release',()=>{if(WAKE===l)WAKE=null})}).catch(()=>{});else if(!on&&WAKE){WAKE.release();WAKE=null}}catch(e){}}
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')wakeSet(['drill','play','games','explore','plans'].includes(cur))});
-function show(s,fromBack){wakeSet(['drill','play','games','explore','plans'].includes(s));if(s!=='home')document.body.classList.remove('fit1','fit2','fit3');if(!fromBack&&s!=='home'&&s!==cur)push({s});SCREENS.forEach(x=>$('#'+x).hidden=x!==s);document.body.classList.toggle('home',s==='home');$('#title').textContent=tr(({explore:'Explore',drill:'Drill',games:'His games',plans:'Plans & traps',play:'Play Perez AI',settings:'Settings',mine:'My games'})[s]||'');$('#homeBtn').hidden=s==='home';window.scrollTo(0,0);cur=s;if(s==='home')renderHome()}
+function show(s,fromBack){wakeSet(['drill','play','games','explore','plans'].includes(s));if(s!=='home')document.body.classList.remove('fit1','fit2','fit3');if(!fromBack&&s!=='home'&&s!==cur)push({s});SCREENS.forEach(x=>$('#'+x).hidden=x!==s);$('#sideSeg').style.visibility=s==='play'?'hidden':'';document.body.classList.toggle('home',s==='home');$('#title').textContent=tr(({explore:'Explore',drill:'Drill',games:'His games',plans:'Plans & traps',play:'Play Perez AI',settings:'Settings',mine:'My games'})[s]||'');$('#homeBtn').hidden=s==='home';window.scrollTo(0,0);cur=s;if(s==='home')renderHome()}
 let cur='home';
 let goingHome=false;
 // Home always ends on the home screen: show it now, then drop the screens this visit added to the history
@@ -1019,7 +1019,7 @@ function gSetup(){ // choose side, strength and start before the clock of a game
 let gsSide=null;
 function gsDraw(){const on=!!GM.setup;$('#gsBox').hidden=!on;$('#gPlayArea').hidden=on;document.querySelector('#play .navrow').style.visibility=on?'hidden':'';
   if(!on)return;if(!gsSide)gsSide=S.side;
-  document.querySelectorAll('#gsSide button').forEach(b=>b.classList.toggle('on',b.dataset.v===gsSide));
+  document.querySelectorAll('#gsSide button').forEach(b=>b.classList.toggle('on',b.dataset.v===gsSide));if(gsSide!=='r')gb.flip(gsSide==='b');
   $('#gsLvl').innerHTML=LEVELS.map((l,i)=>`<button data-i="${i}" class="${i===S.level?'on':''}" aria-pressed="${i===S.level}"><b>${tr(l.t)}</b><span>${tr(l.d)}</span></button>`).join('');
   $('#gsLvlD').textContent=tr(LEVELS[S.level].d);document.querySelectorAll('#gsLvl button').forEach(b=>b.onclick=()=>{S.level=+b.dataset.i;save();$('#gLevel').value=S.level;gsDraw();gSubSet()});
   const here=$('#gFrom').value==='here'&&GM.herePath&&GM.herePath.length;$('#gsFrom').hidden=!here;if(here)$('#gsFrom').textContent=tr('Starts from your Explore position: {0}',sL(lineText(GM.herePath)));
