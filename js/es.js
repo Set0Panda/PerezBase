@@ -303,6 +303,7 @@ const ES={
 "Plays in his style at about his strength.":"Juega con su estilo y más o menos a su nivel.",
 "His style, with sharper calculation.":"Su estilo, con un cálculo más afinado.",
 "Starts from your Explore position: {0}":"Empieza desde tu posición de Explorar: {0}",
+"Perez is thinking…":"Pérez está pensando…",
 // lessons
 "Why 2.c4?":"¿Por qué 2.c4?",
 "White offers the c-pawn to pull Black's d-pawn away from the centre. If Black takes, White's e- and d-pawns can take over the middle of the board.":"Las Blancas ofrecen el peón c para alejar del centro el peón d de las Negras. Si las Negras capturan, los peones e y d de las Blancas pueden adueñarse del centro del tablero.",

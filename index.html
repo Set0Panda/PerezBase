@@ -6,7 +6,7 @@
 <title>PerezBase: José Miguel Pérez García's repertoire</title>
 <meta name="description" content="Guess José Miguel Pérez García's moves in his own games, explore his openings and play the Perez AI, which plays like him.">
 <meta name="theme-color" content="#0f1729">
-<meta name="build" content="2026-12-19.5">
+<meta name="build" content="2026-12-19.6">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <link rel="manifest" href="manifest.webmanifest">
@@ -426,7 +426,7 @@ button.lnk{background:none;border:0;padding:0;color:var(--acc);font:inherit;font
           <button class="ghost" id="gsResume" hidden>Continue your game</button>
         </div>
         <div id="gPlayArea">
-        <div class="navrow" style="margin-top:8px"><label class="sub" for="gLevel">Perez</label><select id="gLevel"></select><label class="sub" for="gFrom">Start</label><select id="gFrom"><option value="start">Initial position</option><option value="here" id="gFromHere" hidden>From Explore</option></select></div>
+        <div class="navrow" id="gOpts" hidden style="margin-top:8px"><label class="sub" for="gLevel">Perez</label><select id="gLevel"></select><label class="sub" for="gFrom">Start</label><select id="gFrom"><option value="start">Initial position</option><option value="here" id="gFromHere" hidden>From Explore</option></select></div>
         <div class="fb info" id="gFb">You play the side chosen at the top right. Tap a piece, then its square.</div>
         <div class="moves" id="gMoves"></div>
         <div id="gReview" hidden>
@@ -436,7 +436,7 @@ button.lnk{background:none;border:0;padding:0;color:var(--acc);font:inherit;font
           <div class="glist" id="gRevList"></div>
         </div>
         </div>
-        <p class="note">Engine: <a href="https://github.com/nmrugg/stockfish.js" target="_blank" rel="noopener">Stockfish.js 19</a> (lite, running on your device), GPL-3.0. The Perez AI plays his own moves while the game follows one of his games; after that it chooses among Stockfish's best moves the way he tends to, using a style profile learned from his games.</p>
+        <p class="note" id="gNote">Engine: <a href="https://github.com/nmrugg/stockfish.js" target="_blank" rel="noopener">Stockfish.js 19</a> (lite, running on your device), GPL-3.0. The Perez AI plays his own moves while the game follows one of his games; after that it chooses among Stockfish's best moves the way he tends to, using a style profile learned from his games.</p>
       </div>
     </div>
   </section>
@@ -465,9 +465,9 @@ d.textContent=(/^es/i.test(navigator.language||'')?'La app no pudo arrancar en e
 window.addEventListener('error',function(e){if(!window.QG_OK&&e.message)window.QG_ERR(e.message)});
 window.addEventListener('load',function(){setTimeout(function(){if(!window.QG_OK)window.QG_ERR('startup did not finish')},4000)});
 </script>
-<script src="config.js?b=2026-12-19.5"></script>
+<script src="config.js?b=2026-12-19.6"></script>
 <script src="js/chess.js"></script>
-<script src="js/es.js?b=2026-12-19.5"></script>
+<script src="js/es.js?b=2026-12-19.6"></script>
 <script>
 'use strict';
 const {Pos,START,sq,name,uci}=Chess;
@@ -1001,7 +1001,7 @@ function gStart(path,startPly){
   GM={leftBook:false,view:null,path:path.slice(),pos:[new Pos()],sans:[],me:S.side,over:null,herePath:GM.herePath,think:false,review:null,gen:(GM.gen||0)+1,startPly:startPly==null?path.length:startPly};
   for(const u of GM.path){const p=GM.pos[GM.pos.length-1],m=p.uciMove(u);GM.sans.push(p.san(m));GM.pos.push(p.push(m))}
   $('#gLevel').value=S.level;gb.flip(S.side==='b');$('#gReview').hidden=true;
-  fbG('info',GM.path.length?tr('Game starts after {0}.',sL(lineText(GM.path))):tr('Game starts from the initial position.'));
+  fbG('info',GM.path.length?tr('Game starts after {0}.',sL(lineText(GM.path))):tr(GM.me==='w'?'Your move.':'Perez is thinking…'));
   gDraw();gNewBtn();gMaybeEngine();gsDraw();gSubSet();
 }
 const gCur=()=>GM.pos[GM.pos.length-1];
@@ -1017,7 +1017,7 @@ function gSetup(){ // choose side, strength and start before the clock of a game
   fbG('info','');gsDraw();gNewBtn();
 }
 let gsSide=null;
-function gsDraw(){const on=!!GM.setup;$('#gsBox').hidden=!on;$('#gPlayArea').hidden=on;document.querySelector('#play .navrow').style.visibility=on?'hidden':'';
+function gsDraw(){const on=!!GM.setup;$('#gsBox').hidden=!on;$('#gPlayArea').hidden=on;$('#gNote').hidden=!on;document.querySelector('#play .navrow').style.visibility=on?'hidden':'';
   if(!on)return;if(!gsSide)gsSide=S.side;
   document.querySelectorAll('#gsSide button').forEach(b=>b.classList.toggle('on',b.dataset.v===gsSide));if(gsSide!=='r')gb.flip(gsSide==='b');
   $('#gsLvl').innerHTML=LEVELS.map((l,i)=>`<button data-i="${i}" class="${i===S.level?'on':''}" aria-pressed="${i===S.level}"><b>${tr(l.t)}</b><span>${tr(l.d)}</span></button>`).join('');
@@ -1077,7 +1077,7 @@ async function gMaybeEngine(){
   await new Promise(r=>setTimeout(r,350));
   if(g!==GM.gen)return;GM.think=false;if(!u){gAfter();return}
   const san=sL(p.san(p.uciMove(u)));gPush(u);
-  const msg=$('#gFb').innerHTML;fbG('info',msg+' '+tr('Perez played {0}.',`<b>${esc(san)}</b>`)+note);
+  let msg=$('#gFb').innerHTML;if($('#gFb').textContent.trim()===tr('Perez is thinking…'))msg='';fbG('info',msg+' '+tr('Perez played {0}.',`<b>${esc(san)}</b>`)+note);
   gAfter();
 }
 function gView(i){ // look at any position of a finished game
